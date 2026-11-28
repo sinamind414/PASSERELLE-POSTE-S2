@@ -1,0 +1,4 @@
+﻿__pycache__/
+*.pyc
+_export_kmz_tmp/
+S2.kmz

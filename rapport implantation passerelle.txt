@@ -1,0 +1,35 @@
+Non — l'implantation des semelles de la passerelle est impossible en l'état : la coupe longitudinale développée ci-dessus, tracée directement à partir des coordonnées exactes du fichier passerelle -Plan Masse2.dxf, démontre que sur les 15 axes d'appuis (P1 à P15) de l'ouvrage, 11 semelles tombent en collision directe (0,04 m à 1,19 m) avec des réseaux enterrés actifs, 2 encadrent la conduite hydrocarbures 42" sur un talus à 20,2 %, 1 jouxte la voie ferrée, et seule 1 semelle (P4) est dégagée des tracés réseaux — alors même qu'aucune profondeur (Z) n'est renseignée dans le plan (Z = 0,000 m).
+
+1. Bilan d'implantation semelle par semelle (Coupe A–A et Coupe B–B)
+Les poteaux béton carrés du fichier DXF (POTEAU_BÉTON_-_CARRÉ_-_750 à 75A) mesurent 0,75 m × 0,75 m, ce qui correspond en génie civil à des semelles isolées d'au moins 2,50 à 3,60 m de côté (demi-largeur 1,25 à 1,80 m hors talutage de fouille et cône de diffusion des charges à 45°).
+
+Coupe A–A — Traversée principale (X = 81,50 m, du Poste S2 vers la Rive Nord-Est)
+Appui	Zone / Abscisse DXF Y	Terrain Z / Pente	Réseaux mesurés depuis l'axe du poteau	Possibilité d'implanter la semelle
+P1	Galerie S2 (Y = 27,14 m)	+27,3 m (fosses proches -2,45 m)	42" Brut (HY-42P-BRUT_SPM) à 3,20 m · Fibre & Câbles BT à 3,39 m	BLOQUÉ (Servitude 42") — Bord de semelle à ~1,8 m du 42" ; cône de charge 45° et fouille dans la bande de sécurité hydrocarbures
+P2	Mi-talus S2 (Y = 36,24 m)	+25,1 m (pente 20,2 %)	42" Brut à 4,26 m (amont) · EAU-DRE à 5,42 m (aval) · Fibre à 4,38 m	TRÈS CONTRAINT — Appui coincé dans un couloir de 9,8 m entre la 42" et EAU-DRE sur talus raide (terrassement/soutènement risqué)
+P3	Début travée 38,77 m (Y = 48,30 m)	+23,0 m	Voie ferrée (chemin de fére, CHF) à ~3,2 m · EAU-DRE à 6,47 m	À JUSTIFIER — Proximité immédiate du gabarit et de la plateforme ferroviaire (risque de décompression du ballast)
+P4	Bord chaussée SO (Y = 60,77 m)	+22,4 m	Aucun réseau tracé à moins de 8,0 m	SEULE ZONE LIBRE* (sous réserve de détection électromagnétique et sondages manuels)
+P5	Double palée TPC (Y = 74,73 m)	+22,65 m (entre chaussées)	Câbles électriques BT (CABLES_ELECTRIQUES_BASE_TE) à 0,35 m	IMPOSSIBLE (Collision directe) — Une semelle de 3,60 m sous double palée (1,90 m) écrase les câbles BT et déborde sous la 2x2 voies
+P6	Double appui Rive NE (Y = 84,94 m)	+22,75 m	Câble HTA 30 kV à 1,19 m · Nappe Fibre Optique à 1,96 m	IMPOSSIBLE (Collision directe) — Le bord de la semelle (demi-largeur 1,80 m) chevauche physiquement le câble 30 kV et la fibre
+Coupe B–B développée — Rampe en U côté Nord-Est (9 poteaux béton P7 à P15)
+Appui	Branche / Coord. DXF (X ; Y)	Réseau en conflit direct	Distance axe poteau → réseau	Possibilité d'implanter la semelle
+P7	Branche Sud (86,63 ; 89,90)	Gaz RGG3 + HTA 30 kV + Fibre	1,16 m (RGG3) · 1,80 m (30 kV)	IMPOSSIBLE — Semelle 2,90 m en collision directe
+P8	Branche Sud (100,61 ; 89,52)	Gaz RGG3 + HTA 30 kV	0,50 m (RGG3)	IMPOSSIBLE — Conduite gaz en plein dans la fouille
+P9	Branche Sud (112,61 ; 89,22)	Gaz RGG3	0,04 m (4 cm !)	IMPOSSIBLE — Poteau planté pile sur la conduite gaz
+P10	Branche Sud (124,60 ; 88,93)	Gaz RGG3	0,59 m (RGG3)	IMPOSSIBLE — Conduite gaz en plein dans la fouille
+P11	Branche Sud (136,59 ; 88,50)	Gaz RGG3	1,00 m (RGG3)	IMPOSSIBLE — Semelle en collision directe avec RGG3
+P12	Demi-tour Est 180° (143,39 ; 93,10)	Double conduite EAU - UDE RIZ	0,83 m (UDE RIZ)	IMPOSSIBLE — Collision directe avec l'eau industrielle
+P13	Branche Nord (138,70 ; 98,60)	Câble électrique HTA 30 kV	0,20 m (20 cm !)	IMPOSSIBLE — Risque mortel d'électrocution au terrassement
+P14	Branche Nord (129,02 ; 99,28)	Câble HTA 30 kV (+ bloc ASCENSEUR à 0,65 m du 30 kV)	0,22 m (22 cm !)	IMPOSSIBLE — Collision directe HTA 30 kV
+P15	Branche Nord (117,32 ; 100,28)	Câble HTA 30 kV + EAU-UDE RIZ (3,37 m)	0,67 m (30 kV)	IMPOSSIBLE — Câble 30 kV en plein sous la semelle
+2. Les 3 verrous géotechniques qui empêchent de valider les fondations
+Superposition longitudinale intégrale de la Rampe en U (9/9 appuis en conflit) : la branche Sud (P7–P11) suit exactement le tracé de PROJET REHABILITATION RGG3 sur 50 m, le demi-tour (P12) mord sur la double conduite EAU - UDE RIZ, et la branche Nord (P13–P15) suit exactement le câble HTA 30 kV sur 25 m. Aucune semelle superficielle ne peut être coulée sans dévoiement préalable massif de ces réseaux — travaux lourds non inclus dans les 260 Millions DA.
+
+Bande de protection 42" Brut et cônes de diffusion à 45° (P1–P2) : même lorsque l'axe d'un poteau est décalé de 3,20 à 4,26 m, les contraintes transmises sous une semelle superficielle se diffusent latéralement selon un angle d'environ 45° et chargent les conduites voisines. Toute excavation mécanique dans la bande de servitude de la conduite hydrocarbures 42" est réglementairement proscrite en zone Sonatrach.
+
+Cécité totale sur les profondeurs (Z = 0,000 m) : dans le fichier DXF ENCC, les 12 réseaux n'ont aucune cote altimétrique ni profondeur de couverture. Il est donc techniquement impossible de vérifier si une solution de contournement par longrines pontantes ou micropieux est envisageable, ni d'en estimer le surcoût.
+
+3. Conséquence immédiate pour la réunion technique (Réserves R-02 et R-03)
+Cette coupe apporte une preuve visuelle irréfutable à verser directement aux réserves R-02 (Réseaux et emprises des fondations) et R-03 (Fondations, appuis et stabilité) : l'ENCC ne peut obtenir aucun visa d'exécution tant qu'elle ne produit pas les coupes géotechniques cotées en Z de chaque massif, les sondages manuels contradictoires, les avis écrits des exploitants réseaux (RIZ / Sonelgaz / RGG3) et le chiffrage des dévoiements induits par rapport au marché de 260 M DA.
+
+Souhaitez-vous maintenant que je génère le Dossier PDF final harmonisé (corrigeant les 5 points du Kit + incluant cette nouvelle coupe longitudinale A–A / B–B, la planche d'audit DXF et le plan de non-faisabilité grues) prêt à imprimer pour votre réunion ?
