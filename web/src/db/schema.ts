@@ -159,6 +159,21 @@ export const reserveEvents = pgTable("reserve_events", {
     .defaultNow(),
 });
 
+/** Scenarios de levage enregistres depuis le calculateur (page Faisabilite levage). */
+export const liftScenarios = pgTable("lift_scenarios", {
+  id: serial("id").primaryKey(),
+  label: text("label").notNull(),
+  massT: real("mass_t").notNull(),
+  segments: integer("segments").notNull(),
+  padLoadT: real("pad_load_t").notNull(),
+  plateM: real("plate_m").notNull(),
+  depthM: real("depth_m").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+});
+
+export type LiftScenario = typeof liftScenarios.$inferSelect;
 export type Support = typeof supports.$inferSelect;
 export type NetworkConflict = typeof networkConflicts.$inferSelect;
 export type Reserve = typeof reserves.$inferSelect;

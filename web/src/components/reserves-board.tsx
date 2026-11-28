@@ -241,7 +241,7 @@ export default function ReservesBoard({
                 className="flex flex-wrap items-baseline gap-2 border-b border-slate-800/60 pb-2 text-[11px] last:border-0 last:pb-0"
               >
                 <span className="mono text-amber-300">{event.reserveCode}</span>
-                <span className="mono text-slate-500">
+                <span className="mono text-slate-500" suppressHydrationWarning>
                   {new Date(event.createdAt).toLocaleString("fr-FR")}
                 </span>
                 <span className="mono text-slate-400">

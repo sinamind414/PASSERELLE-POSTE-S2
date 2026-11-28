@@ -11,9 +11,11 @@ export const metadata: Metadata = {
 
 const NAV = [
   { href: "/", label: "Synthèse" },
+  { href: "/analyse", label: "Analyse critique" },
   { href: "/appuis", label: "Appuis P1–P15" },
   { href: "/reserves", label: "Réserves" },
   { href: "/risques", label: "Risques & grutage" },
+  { href: "/levage", label: "Faisabilité levage" },
   { href: "/profil", label: "Profil en long" },
   { href: "/arbitrage", label: "Arbitrage" },
   { href: "/depot", label: "Dépôt GitHub" },

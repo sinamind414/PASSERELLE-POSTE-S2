@@ -211,7 +211,7 @@ export default async function DepotPage() {
             </p>
             <ul className="mt-2 space-y-1.5 text-[11px] leading-relaxed text-slate-300">
               <li>• 11/15 appuis en conflit planimétrique avec des réseaux actifs</li>
-              <li>• 0/6 zone de grue cohérente avec l&apos;hypothèse 300–400 T</li>
+              <li>• Aucune des 6 zones de grue n&apos;est justifiée comme sûre</li>
               <li>• Rampe en U incompatibilité géométrique avec l&apos;accessibilité PMR</li>
               <li>• Déficit vertical face à un gabarit de convoi de 14,00 m</li>
               <li>• Absence des profondeurs réseaux et des récolements 3D certifiés</li>

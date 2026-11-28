@@ -27,7 +27,6 @@ import {
 import {
   CONDITIONS,
   COSTS,
-  CRANE_ZONES,
   OPTIONS,
   PROFILE_POINTS,
   REPO_ASSETS,
@@ -35,9 +34,24 @@ import {
   RISKS,
   SUPPORTS,
 } from "@/lib/analysis-data";
+import { LIFT_ZONES } from "@/lib/levage-data";
+
+/** Zones de grutage : une seule source (levage-data), reprise pour la base. */
+const CRANE_ZONES = LIFT_ZONES.map((zone) => ({
+  code: zone.code,
+  label: zone.label,
+  coords: zone.coords,
+  porteeM: zone.porteeM,
+  constraints: [
+    ...zone.pads.map((pad) => `${pad.network} (${pad.distance})`),
+    zone.extra,
+  ].join(" · "),
+  verdict: zone.status,
+}));
 
 const globalForSeed = globalThis as typeof globalThis & {
   __passerelleSeeded?: boolean;
+  __passerelleSeedPromise?: Promise<void>;
 };
 
 async function seedIfEmpty() {
@@ -175,13 +189,34 @@ async function seedIfEmpty() {
   globalForSeed.__passerelleSeeded = true;
 }
 
-export async function ensureSeeded() {
-  if (globalForSeed.__passerelleSeeded) return;
-  try {
-    await seedIfEmpty();
-  } catch (error) {
-    console.error("[passerelle] seed failed", error);
+/** Réaligne les zones G1–G6 déjà en base sur les données du dossier. */
+async function syncCraneZones() {
+  for (const zone of CRANE_ZONES) {
+    await db
+      .update(craneZones)
+      .set({
+        label: zone.label,
+        coords: zone.coords,
+        porteeM: zone.porteeM,
+        constraints: zone.constraints,
+        verdict: zone.verdict,
+      })
+      .where(eq(craneZones.code, zone.code));
   }
+}
+
+/** Une seule exécution par processus, partagée entre les lectures simultanées. */
+export function ensureSeeded() {
+  globalForSeed.__passerelleSeedPromise ??= (async () => {
+    try {
+      await seedIfEmpty();
+      await syncCraneZones();
+    } catch (error) {
+      console.error("[passerelle] seed failed", error);
+      globalForSeed.__passerelleSeedPromise = undefined;
+    }
+  })();
+  return globalForSeed.__passerelleSeedPromise;
 }
 
 /** Reads through the DB, falling back to the extracted dataset if the DB is unavailable. */

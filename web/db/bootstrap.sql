@@ -117,3 +117,15 @@ CREATE TABLE IF NOT EXISTS reserve_events (
   author text NOT NULL DEFAULT 'Coordination Travaux RIZ',
   created_at timestamptz NOT NULL DEFAULT now()
 );
+
+-- Scénarios de levage sauvegardés (module /levage — calculateur FABLE 5.2)
+CREATE TABLE IF NOT EXISTS lift_scenarios (
+  id serial PRIMARY KEY,
+  label text NOT NULL,
+  mass_t real NOT NULL,
+  segments integer NOT NULL,
+  pad_load_t real NOT NULL,
+  plate_m real NOT NULL,
+  depth_m real NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);

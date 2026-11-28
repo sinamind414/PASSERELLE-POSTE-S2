@@ -69,9 +69,7 @@ export default async function HomePage() {
   const collisions = conflicts.filter((c) => c.distanceM < 1.25);
   const criticalRisks = risks.filter((risk) => risk.level === "Critique");
   const openReserves = reserves.filter((r) => r.status !== "levee");
-  const impossibleCrane = craneZones.filter(
-    (zone) => !zone.verdict.startsWith("FAISABLE"),
-  );
+  const beyondReach = craneZones.filter((zone) => zone.porteeM > 26);
   const worstConflicts = [...conflicts]
     .sort((a, b) => a.distanceM - b.distanceM)
     .slice(0, 8);
@@ -273,9 +271,15 @@ export default async function HomePage() {
             ))}
           </ul>
           <p className="mt-3 text-[11px] leading-relaxed text-slate-500">
-            {impossibleCrane.length}/{craneZones.length} zones hors hypothèse : tout
-            levage réaliste impose la fermeture de la 2×2 voies (G3).
+            {beyondReach.length}/{craneZones.length} zones au-delà du repère de 26 m. G3
+            tient la portée mais impose de fermer la 2×2 voies.
           </p>
+          <Link
+            href="/levage"
+            className="mono mt-2 inline-block text-[11px] text-amber-300 underline decoration-dotted hover:text-amber-200"
+          >
+            → La passerelle est-elle réalisable ? Analyse du levage
+          </Link>
         </Panel>
 
         <Panel

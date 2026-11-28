@@ -47,10 +47,12 @@ Au premier accès, l'application **amorce elle-même la base** (`seedIfEmpty`) �
 | `/risques` | Matrice P × G des scénarios A/B/C |
 | `/arbitrage` | Options 0 à 4 et comparatif neutralisé |
 | `/depot` | Catalogue des livrables (DOCX, PDF, scripts, DXF, JSON, .blend) |
+| `/analyse` | Thèse A+B+C, prémisses, démonstration, robustesse, limites, questions contractuelles C-01→C-04, verdict final et clauses PV |
+| `/levage` | Zones G1→G6 (statut des patins, verrous), pressions 2:1, profondeurs réseaux, leviers et options sans cycles répétés, calculateur de scénarios |
 
 ## API
 
-`GET /api/health` · `GET /api/analysis` · `GET /api/reserves` · `GET /api/supports`
+`GET /api/health` · `GET /api/analysis` · `GET /api/reserves` · `GET /api/supports` · `GET /api/levage`
 
 ## Structure
 
@@ -60,6 +62,8 @@ src/components/ reserves-board.tsx, supports-explorer.tsx, ui.tsx
 src/data/       profil_en_long_continu.csv, profile-sample.json
 src/db/         schema.ts (Drizzle), index.ts, bootstrap.sql
 src/lib/        analysis-data.ts (données sources), analysis.ts (accès BDD)
+src/lib/        levage-data.ts (zones G1-G6, pressions, leviers), levage-store.ts
+src/components/ lift-calculator.tsx (calculateur de scénarios de levage)
 ```
 
 ## Note
