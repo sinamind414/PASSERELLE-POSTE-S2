@@ -2,3 +2,5 @@
 *.pyc
 _export_kmz_tmp/
 S2.kmz
+
+*.blend1
