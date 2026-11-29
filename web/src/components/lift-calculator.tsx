@@ -7,6 +7,8 @@ import {
   LIFT_ZONES,
   LOCK_LABEL,
   NETWORK_DEPTHS,
+  REF_MASS_T,
+  REF_MOMENT_TM,
   REF_RADIUS_M,
   SCENARIO_LIMITS,
   SCENARIO_PRESETS,
@@ -38,7 +40,9 @@ const frInt = (value: number) =>
     .replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f");
 
 function formatDate(iso: string) {
-  const day = new Date(iso).toISOString().slice(0, 10);
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "—";
+  const day = d.toISOString().slice(0, 10);
   return `${day.slice(8, 10)}/${day.slice(5, 7)}/${day.slice(0, 4)}`;
 }
 
@@ -142,6 +146,7 @@ export default function LiftCalculator({
   const [settings, setSettings] = useState<Settings>(DEFAULTS);
   const [scenarios, setScenarios] = useState(initialScenarios);
   const [label, setLabel] = useState("");
+  const [adminToken, setAdminToken] = useState("");
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [confirmId, setConfirmId] = useState<number | null>(null);
@@ -151,7 +156,7 @@ export default function LiftCalculator({
 
   const parcelT = massT / segments;
   const zones = LIFT_ZONES.map((zone) => {
-    const ratio = reachRatio(zone.porteeM, segments);
+    const ratio = reachRatio(zone.porteeM, massT, segments);
     return { ...zone, ratio, reachOk: ratio <= 1, moment: loadMoment(parcelT, zone.porteeM) };
   });
   const reachCount = zones.filter((zone) => zone.reachOk).length;
@@ -168,9 +173,13 @@ export default function LiftCalculator({
     setPending(true);
     setError(null);
     try {
+      const headers: Record<string, string> = { "Content-Type": "application/json" };
+      if (adminToken.trim().length > 0) {
+        headers["x-admin-token"] = adminToken.trim();
+      }
       const response = await fetch("/api/levage", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers,
         body: JSON.stringify({ label, ...settings }),
       });
       const payload = (await response.json().catch(() => ({}))) as {
@@ -194,7 +203,11 @@ export default function LiftCalculator({
   async function remove(id: number) {
     setError(null);
     try {
-      const response = await fetch(`/api/levage?id=${id}`, { method: "DELETE" });
+      const headers: Record<string, string> = {};
+      if (adminToken.trim().length > 0) {
+        headers["x-admin-token"] = adminToken.trim();
+      }
+      const response = await fetch(`/api/levage?id=${id}`, { method: "DELETE", headers });
       if (!response.ok && response.status !== 404) {
         const payload = (await response.json().catch(() => ({}))) as { error?: string };
         throw new Error(payload.error ?? "La suppression a échoué. Réessayez.");
@@ -299,7 +312,7 @@ export default function LiftCalculator({
       <div className="space-y-4 lg:col-span-2">
         <Panel
           title="1. La portée, zone par zone"
-          subtitle={`Colis de ${fr(parcelT)} T. Repère : la travée entière levée à ${REF_RADIUS_M} m.`}
+          subtitle={`Colis de ${fr(parcelT)} T. Repère dossier : ${REF_MASS_T} T à ${REF_RADIUS_M} m (${frInt(REF_MOMENT_TM)} t·m).`}
         >
           <p className="rounded border border-slate-700/70 bg-slate-900/50 p-3 text-[13px] leading-relaxed text-slate-200">
             La portée tient pour {reachCount} zone{reachCount > 1 ? "s" : ""} sur 6. Une fois
@@ -356,7 +369,7 @@ export default function LiftCalculator({
                       ? "La portée tient, mais le patin reste sur un ouvrage non déplaçable."
                       : zone.lock === "ligne-ht"
                         ? "La portée tient, mais la flèche reste sous la ligne HT."
-                        : "Candidate, à condition de fermer la 2×2 voies."}
+                        : "Seule dans la portée, mais 30 kV (0 m) & BT (0,5 m) non déplaçables : exige ponts de charge, visas exploitants et fermeture 2×2."}
                 </p>
               </li>
             ))}
@@ -452,6 +465,17 @@ export default function LiftCalculator({
               onChange={(event) => setLabel(event.target.value)}
               placeholder="Nom du scénario"
               className="min-h-10 flex-1 rounded border border-slate-700 bg-slate-900/80 px-3 text-[13px] text-slate-200 placeholder:text-slate-600 outline-none focus:border-amber-500/60"
+            />
+            <label htmlFor="levage-token" className="sr-only">
+              Jeton d&apos;édition (prod)
+            </label>
+            <input
+              id="levage-token"
+              type="password"
+              value={adminToken}
+              onChange={(event) => setAdminToken(event.target.value)}
+              placeholder="Jeton prod (optionnel)"
+              className="min-h-10 sm:w-44 rounded border border-slate-700 bg-slate-900/80 px-3 text-[12px] text-slate-200 placeholder:text-slate-600 outline-none focus:border-amber-500/60"
             />
             <button
               type="button"

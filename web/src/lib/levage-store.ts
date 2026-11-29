@@ -1,5 +1,5 @@
 import { desc, eq, sql } from "drizzle-orm";
-import { db } from "@/db";
+import { db, requireDb } from "@/db";
 import { liftScenarios, type LiftScenario } from "@/db/schema";
 
 export type ScenarioInput = {
@@ -15,7 +15,8 @@ let tableReady: Promise<void> | null = null;
 
 /** Filet de sécurité : la table existe même si `drizzle-kit push` n'a pas tourné. */
 function ensureTable() {
-  tableReady ??= db
+  const database = requireDb();
+  tableReady ??= database
     .execute(
       sql`create table if not exists lift_scenarios (
         id serial primary key,
@@ -37,6 +38,7 @@ function ensureTable() {
 }
 
 export async function listScenarios(): Promise<LiftScenario[]> {
+  if (!db) return [];
   await ensureTable();
   return db
     .select()
@@ -46,14 +48,16 @@ export async function listScenarios(): Promise<LiftScenario[]> {
 }
 
 export async function createScenario(input: ScenarioInput): Promise<LiftScenario> {
+  const database = requireDb();
   await ensureTable();
-  const [created] = await db.insert(liftScenarios).values(input).returning();
+  const [created] = await database.insert(liftScenarios).values(input).returning();
   return created;
 }
 
 export async function deleteScenario(id: number): Promise<boolean> {
+  const database = requireDb();
   await ensureTable();
-  const deleted = await db
+  const deleted = await database
     .delete(liftScenarios)
     .where(eq(liftScenarios.id, id))
     .returning({ id: liftScenarios.id });

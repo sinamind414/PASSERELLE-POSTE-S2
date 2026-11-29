@@ -6,7 +6,7 @@ import {
   getRisks,
   getSupports,
 } from "@/lib/analysis";
-import { PROJECT, STATUS_LABELS } from "@/lib/analysis-data";
+import { PROJECT, RIZ_DXF_AUDIT, STATUS_LABELS } from "@/lib/analysis-data";
 import {
   Field,
   Kpi,
@@ -123,9 +123,44 @@ export default async function HomePage() {
         />
       </div>
 
-      <Panel title="Constat principal" tag="red" subtitle={PROJECT.reference}>
+      <Panel
+        title="Alerte HSE prioritaire — exposition du personnel piéton (24 mois + cycles futurs)"
+        tag="ALERTE HSE V5.1"
+        tone="red"
+        subtitle="Rapport démonstratif A + B + C (Réf. RIZ/DT/S2-2026-DEM-01-V2)"
+        className="border-red-500/40 bg-red-950/20"
+      >
+        <p className="text-sm font-medium leading-relaxed text-red-100">
+          « {PROJECT.hseAlert} »
+        </p>
+        <p className="mt-2.5 border-l-2 border-amber-500/60 pl-3 text-[12px] leading-relaxed text-slate-300">
+          <span className="mono uppercase tracking-widest text-amber-400">
+            Enjeu logistique ZIA Arzew —{" "}
+          </span>
+          {PROJECT.strategicContext}
+        </p>
+      </Panel>
+
+      <Panel
+        title="Constat principal"
+        tag="AVIS DÉFAVORABLE EN L'ÉTAT"
+        tone="red"
+        subtitle={PROJECT.reference}
+      >
         <p className="text-sm leading-relaxed text-slate-200">
           {PROJECT.headline}
+        </p>
+        <p className="mt-3 rounded border border-red-800/60 bg-red-950/30 p-3 text-[12px] leading-relaxed text-red-100">
+          <span className="mono uppercase tracking-widest text-amber-300">
+            Additif DXF SONATRACH RIZ ({RIZ_DXF_AUDIT.date}) —{" "}
+          </span>
+          Le nouveau plan géoréférencé RIZ recense{" "}
+          <strong>{RIZ_DXF_AUDIT.totalLayers} calques d&apos;ouvrages souterrains</strong>{" "}
+          (dont <strong>{RIZ_DXF_AUDIT.corridorLayers} dans le corridor S2</strong>, tous non
+          déplaçables) : 2e pipe 42&quot; GZ3→GL1Z (0,79 m de P12), EAU.30P SEOR, 2×20&quot; UDE
+          (0,04 m de P14), Ø 800 Chelef, Ø 900 Fergoug, 5 liaisons 30 kV actives, 21 câbles
+          télécom/fibres et réseau anti-incendie — toujours sans profondeur Z certifiée
+          ({RIZ_DXF_AUDIT.zZeroCount} à Z = 0, {RIZ_DXF_AUDIT.zAberrantCount} cotes aberrantes).
         </p>
         <p className="mt-3 border-l-2 border-amber-500/60 pl-3 text-[12px] leading-relaxed text-slate-400">
           <span className="mono uppercase tracking-widest text-amber-400">
@@ -140,7 +175,8 @@ export default async function HomePage() {
           <Panel
             key={axis.code}
             title={`${axis.code} — ${axis.title}`}
-            tag="slate"
+            tag={axis.code}
+            tone="slate"
           >
             <ul className="space-y-2">
               {axis.points.map((point) => (
@@ -232,7 +268,7 @@ export default async function HomePage() {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-3">
-        <Panel title="Maître d'ouvrage & cadre" tag="sky">
+        <Panel title="Maître d'ouvrage & cadre" tag="MARCHÉ EPC" tone="sky">
           <div className="grid gap-3 sm:grid-cols-2">
             <Field label="Maître d'ouvrage" value={PROJECT.owner} />
             <Field label="Constructeur" value={PROJECT.contractor} />
@@ -245,7 +281,8 @@ export default async function HomePage() {
 
         <Panel
           title="Grutage G1–G6"
-          tag="red"
+          tag="0/6 SÛRE"
+          tone="red"
           subtitle="Hypothèse indicative grue mobile 300–400 T, portée repère R = 26 m"
         >
           <ul className="space-y-2">
@@ -284,7 +321,8 @@ export default async function HomePage() {
 
         <Panel
           title="Réserves les plus structurantes"
-          tag="amber"
+          tag="R-01 → R-12"
+          tone="amber"
           subtitle="Registre officiel unique — mise à jour possible depuis la page Réserves"
         >
           <ul className="space-y-2">
@@ -320,8 +358,8 @@ export default async function HomePage() {
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {[
           { href: "/appuis", title: "Appuis P1–P15", text: "Coupe A–A / B–B, interfaces réseau par appui, filtres et distances." },
-          { href: "/risques", title: "Risques & grutage", text: `Matrice P×G (${risks.length} scénarios), axes A/B/C et zones G1–G6.` },
-          { href: "/profil", title: "Profil en long", text: "300 points extraits du dossier : Z sol, Z tablier, garde au sol." },
+          { href: "/risques", title: "Risques & grutage", text: `Matrice 4×4 P×G (${risks.length} scénarios), axes A/B/C et zones G1–G6.` },
+          { href: "/scenarios", title: "Scénarios profondeur", text: "Simulateur géotechnique P1–P15 (règle 0 réseau déplaçable, diffusion 2:1)." },
           { href: "/arbitrage", title: "Arbitrage MOA", text: "Conditions S0–S8, points d'arrêt, 5 options comparées, coûts." },
         ].map((card) => (
           <Link key={card.href} href={card.href} className="panel group p-4 transition hover:border-amber-500/50">

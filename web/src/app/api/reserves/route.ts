@@ -1,4 +1,5 @@
 import { getReserveEvents, getReserves, updateReserve } from "@/lib/analysis";
+import { checkWriteAuthorization } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
@@ -10,6 +11,11 @@ export async function GET() {
 }
 
 export async function PATCH(request: Request) {
+  const auth = checkWriteAuthorization(request);
+  if (!auth.ok) {
+    return Response.json({ error: auth.message }, { status: auth.status ?? 403 });
+  }
+
   let body: unknown;
   try {
     body = await request.json();

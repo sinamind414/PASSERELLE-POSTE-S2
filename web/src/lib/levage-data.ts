@@ -8,6 +8,10 @@
 
 /** Rayon repère de l'hypothèse dossier (grue mobile 300–400 T) — indicatif, non normatif. */
 export const REF_RADIUS_M = 26;
+/** Masse repère haute du dossier pour la travée entière de 38,77 m (t). */
+export const REF_MASS_T = 70;
+/** Moment repère indicatif du dossier : 70 T à 26 m = 1 820 t·m. */
+export const REF_MOMENT_TM = REF_MASS_T * REF_RADIUS_M;
 const GRAVITY = 9.81;
 
 export type PadStatus = "intangible" | "negociable" | "aerien";
@@ -34,8 +38,8 @@ export const LIFT_ZONES: LiftZone[] = [
     porteeM: 33.8,
     pads: [
       { network: "42\" Brut", distance: "0,0 m", status: "intangible" },
-      { network: "EAU-DRE", distance: "0,9 m", status: "negociable" },
-      { network: "HTA 30 kV", distance: "1,4 m", status: "negociable" },
+      { network: "EAU-DRE", distance: "0,9 m", status: "intangible" },
+      { network: "HTA 30 kV", distance: "1,4 m", status: "intangible" },
     ],
     extra: "Talus à 20,2 % : portance et stabilité de calage non démontrées.",
     expertVerdict: "IMPOSSIBLE — poinçonnement 42\"",
@@ -51,8 +55,8 @@ export const LIFT_ZONES: LiftZone[] = [
     porteeM: 32.1,
     pads: [
       { network: "42\" Brut", distance: "0,0 m", status: "intangible" },
-      { network: "EAU-DRE", distance: "0,0 m", status: "negociable" },
-      { network: "Fibre optique", distance: "2,7 m", status: "negociable" },
+      { network: "EAU-DRE", distance: "0,0 m", status: "intangible" },
+      { network: "Fibre optique", distance: "2,7 m", status: "intangible" },
     ],
     extra: "Talus à 20,2 %.",
     expertVerdict: "IMPOSSIBLE — 2 réseaux écrasés",
@@ -67,15 +71,15 @@ export const LIFT_ZONES: LiftZone[] = [
     coords: "DXF (65,0 ; 71,0)",
     porteeM: 16.9,
     pads: [
-      { network: "HTA 30 kV", distance: "0,0 m", status: "negociable" },
-      { network: "Câbles BT du TPC", distance: "0,5 m", status: "negociable" },
+      { network: "HTA 30 kV", distance: "0,0 m", status: "intangible" },
+      { network: "Câbles BT du TPC", distance: "0,5 m", status: "intangible" },
     ],
     extra: "Coupure totale de la 2×2 voies pendant l'opération (scénario 7 à 12 jours).",
     expertVerdict: "IMPOSSIBLE — bloque l'axe ZIA",
     lock: "negociable",
     status: "NON VALIDÉE — seule zone dans le rayon, mais ferme la 2×2 voies",
     reading:
-      "Seule candidate. La portée tient et aucun ouvrage hydrocarbure n'est sous les patins : les réseaux électriques se traitent avec leur propriétaire. Le prix à payer est la fermeture de la 2×2.",
+      "Seule position dans le rayon de 26 m, mais aucun réseau n'étant déplaçable, ses patins sur le 30 kV (0 m) et le BT (0,5 m) exigent des ponts de charge lourds, des visas écrits exploitants et la fermeture de la 2×2 voies.",
   },
   {
     code: "G4",
@@ -84,9 +88,9 @@ export const LIFT_ZONES: LiftZone[] = [
     porteeM: 31.2,
     pads: [
       { network: "Gaz RGG3", distance: "0,0 m", status: "intangible" },
-      { network: "Fibre optique", distance: "0,1 m", status: "negociable" },
-      { network: "HTA 30 kV", distance: "2,0 m", status: "negociable" },
-      { network: "EAU-UDE RIZ", distance: "2,4 m", status: "negociable" },
+      { network: "Fibre optique", distance: "0,1 m", status: "intangible" },
+      { network: "HTA 30 kV", distance: "2,0 m", status: "intangible" },
+      { network: "EAU-UDE RIZ", distance: "2,4 m", status: "intangible" },
     ],
     extra: "Zone concernée par le projet de réhabilitation RGG3.",
     expertVerdict: "IMPOSSIBLE — patins sur gaz RGG3",
@@ -102,7 +106,7 @@ export const LIFT_ZONES: LiftZone[] = [
     porteeM: 36.5,
     pads: [
       { network: "Gaz RGG3", distance: "0,0 m", status: "intangible" },
-      { network: "Double EAU-UDE RIZ", distance: "0,0 m", status: "negociable" },
+      { network: "Double EAU-UDE RIZ", distance: "0,0 m", status: "intangible" },
     ],
     extra: "La grue occupe l'emprise de la rampe : celle-ci ne peut être montée qu'après.",
     expertVerdict: "IMPOSSIBLE — superposition totale",
@@ -118,7 +122,7 @@ export const LIFT_ZONES: LiftZone[] = [
     porteeM: 56.6,
     pads: [
       { network: "Ligne HT 60/220 kV GRTE", distance: "0,0 m (patin) · 1,2 m (axe)", status: "aerien" },
-      { network: "EAU-DRE", distance: "0,0 m", status: "negociable" },
+      { network: "EAU-DRE", distance: "0,0 m", status: "intangible" },
     ],
     extra: "Tension (60 ou 220 kV) et statut (existante ou projetée) à confirmer par GRTE.",
     expertVerdict: "IMPOSSIBLE — arc HT + hors portée",
@@ -131,13 +135,13 @@ export const LIFT_ZONES: LiftZone[] = [
 
 export const PAD_STATUS_LABEL: Record<PadStatus, string> = {
   intangible: "Non déplaçable",
-  negociable: "Négociable",
+  negociable: "Sous pont de charge",
   aerien: "Ligne aérienne",
 };
 
 export const LOCK_LABEL: Record<ZoneLock, string> = {
   hydrocarbure: "Patin sur ouvrage hydrocarbure",
-  negociable: "Réseaux négociables",
+  negociable: "Ponts de charge + coupure 2×2",
   "ligne-ht": "Sous ligne HT",
 };
 
@@ -156,8 +160,9 @@ export function loadMoment(massT: number, radiusM: number) {
  * constant : c'est un majorant optimiste, la capacité réelle d'une grue chute
  * plus vite que 1/R aux grands rayons.
  */
-export function reachRatio(radiusM: number, segments: number) {
-  return radiusM / (REF_RADIUS_M * segments);
+export function reachRatio(radiusM: number, massT: number, segments: number) {
+  const parcelT = massT / Math.max(1, segments);
+  return (parcelT * radiusM) / REF_MOMENT_TM;
 }
 
 /**

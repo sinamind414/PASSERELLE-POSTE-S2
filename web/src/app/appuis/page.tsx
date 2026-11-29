@@ -40,7 +40,7 @@ export default async function AppuisPage() {
 
       <div className="grid gap-4 lg:grid-cols-3">
         {BLOCKS.map((block) => (
-          <Panel key={block.code} title={block.title} tag="red">
+          <Panel key={block.code} title={block.title} tag={block.code} tone="red">
             <p className="mono text-[10px] uppercase tracking-widest text-amber-400">
               {block.code}
             </p>
@@ -53,7 +53,8 @@ export default async function AppuisPage() {
 
       <Panel
         title="Limite méthodologique affichée"
-        tag="slate"
+        tag="AVIS V5.1 §1.1"
+        tone="slate"
         subtitle="Avis technique préventif V5.1 — §1.1"
       >
         <ul className="space-y-2 text-[12px] leading-relaxed text-slate-300">

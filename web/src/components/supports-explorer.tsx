@@ -262,7 +262,8 @@ export default function SupportsExplorer({ supports, conflicts }: Props) {
       {selectedSupport && (
         <Panel
           title={`${selectedSupport.code} — ${selectedSupport.zone}`}
-          tag={selectedSupport.status === "libre" ? "emerald" : "red"}
+          tag={selectedSupport.status === "libre" ? "ZONE LIBRE*" : "CONFLIT RÉSEAU"}
+          tone={selectedSupport.status === "libre" ? "emerald" : "red"}
           subtitle={`${selectedSupport.branch} · ${selectedSupport.abscisse} · ${selectedSupport.verdict}`}
         >
           <p className="text-[13px] leading-relaxed text-slate-200">

@@ -1,3 +1,4 @@
+import { checkWriteAuthorization } from "@/lib/auth";
 import { SCENARIO_LIMITS } from "@/lib/levage-data";
 import { createScenario, deleteScenario, listScenarios } from "@/lib/levage-store";
 
@@ -21,6 +22,11 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const auth = checkWriteAuthorization(request);
+  if (!auth.ok) {
+    return Response.json({ error: auth.message }, { status: auth.status ?? 403 });
+  }
+
   let body: Record<string, unknown>;
   try {
     body = (await request.json()) as Record<string, unknown>;
@@ -66,6 +72,11 @@ export async function POST(request: Request) {
 }
 
 export async function DELETE(request: Request) {
+  const auth = checkWriteAuthorization(request);
+  if (!auth.ok) {
+    return Response.json({ error: auth.message }, { status: auth.status ?? 403 });
+  }
+
   const id = Number(new URL(request.url).searchParams.get("id"));
   if (!Number.isInteger(id) || id <= 0) {
     return Response.json({ error: "Identifiant invalide." }, { status: 400 });

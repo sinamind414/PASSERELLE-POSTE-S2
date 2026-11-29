@@ -1,5 +1,5 @@
 import { asc, desc, eq, sql } from "drizzle-orm";
-import { db } from "@/db";
+import { db, requireDb } from "@/db";
 import {
   conditions,
   costs,
@@ -55,6 +55,8 @@ const globalForSeed = globalThis as typeof globalThis & {
 };
 
 async function seedIfEmpty() {
+  if (!db) return;
+
   const [row] = await db
     .select({ count: sql<number>`count(*)::int` })
     .from(supports);
@@ -64,133 +66,161 @@ async function seedIfEmpty() {
     return;
   }
 
-  await db.insert(supports).values(
-    SUPPORTS.map((support, index) => ({
-      code: support.code,
-      sortOrder: index,
-      branch: support.branch,
-      zone: support.zone,
-      abscisse: support.abscisse,
-      terrain: support.terrain,
-      slope: support.slope,
-      status: support.status,
-      verdict: support.verdict,
-      note: support.note,
-      minDistanceCm: support.minDistanceCm,
-    })),
-  );
+  await db.transaction(async (tx) => {
+    await tx
+      .insert(supports)
+      .values(
+        SUPPORTS.map((support, index) => ({
+          code: support.code,
+          sortOrder: index,
+          branch: support.branch,
+          zone: support.zone,
+          abscisse: support.abscisse,
+          terrain: support.terrain,
+          slope: support.slope,
+          status: support.status,
+          verdict: support.verdict,
+          note: support.note,
+          minDistanceCm: support.minDistanceCm,
+        })),
+      )
+      .onConflictDoNothing();
 
-  const conflictRows = SUPPORTS.flatMap((support) =>
-    support.conflicts.map((conflict, index) => ({
-      supportCode: support.code,
-      network: conflict.network,
-      networkType: conflict.networkType,
-      distanceM: conflict.distanceM,
-      severity: conflict.severity,
-      detail: conflict.detail,
-      sortOrder: index,
-    })),
-  );
-  if (conflictRows.length > 0) {
-    await db.insert(networkConflicts).values(conflictRows);
-  }
+    const conflictRows = SUPPORTS.flatMap((support) =>
+      support.conflicts.map((conflict, index) => ({
+        supportCode: support.code,
+        network: conflict.network,
+        networkType: conflict.networkType,
+        distanceM: conflict.distanceM,
+        severity: conflict.severity,
+        detail: conflict.detail,
+        sortOrder: index,
+      })),
+    );
+    if (conflictRows.length > 0) {
+      await tx.insert(networkConflicts).values(conflictRows).onConflictDoNothing();
+    }
 
-  await db.insert(reserves).values(
-    RESERVES.map((reserve, index) => ({
-      code: reserve.code,
-      sortOrder: index,
-      title: reserve.title,
-      axis: reserve.axis,
-      responsible: reserve.responsible,
-      proof: reserve.proof,
-      authority: reserve.authority,
-      conditionCode: reserve.conditionCode,
-      status: reserve.status,
-      statusNote: reserve.statusNote,
-    })),
-  );
+    await tx
+      .insert(reserves)
+      .values(
+        RESERVES.map((reserve, index) => ({
+          code: reserve.code,
+          sortOrder: index,
+          title: reserve.title,
+          axis: reserve.axis,
+          responsible: reserve.responsible,
+          proof: reserve.proof,
+          authority: reserve.authority,
+          conditionCode: reserve.conditionCode,
+          status: reserve.status,
+          statusNote: reserve.statusNote,
+        })),
+      )
+      .onConflictDoNothing();
 
-  await db.insert(risks).values(
-    RISKS.map((risk) => ({
-      code: risk.code,
-      axis: risk.axis,
-      axisLabel: risk.axisLabel,
-      description: risk.description,
-      probability: risk.probability,
-      gravity: risk.gravity,
-      score: risk.probability !== null && risk.gravity !== null
-        ? risk.probability * risk.gravity
-        : null,
-      level: risk.level,
-      linkedReserve: risk.linkedReserve,
-    })),
-  );
+    await tx
+      .insert(risks)
+      .values(
+        RISKS.map((risk) => ({
+          code: risk.code,
+          axis: risk.axis,
+          axisLabel: risk.axisLabel,
+          description: risk.description,
+          probability: risk.probability,
+          gravity: risk.gravity,
+          score:
+            risk.probability !== null && risk.gravity !== null
+              ? risk.probability * risk.gravity
+              : null,
+          level: risk.level,
+          linkedReserve: risk.linkedReserve,
+        })),
+      )
+      .onConflictDoNothing();
 
-  await db.insert(craneZones).values(
-    CRANE_ZONES.map((zone, index) => ({
-      code: zone.code,
-      sortOrder: index,
-      label: zone.label,
-      coords: zone.coords,
-      porteeM: zone.porteeM,
-      constraints: zone.constraints,
-      verdict: zone.verdict,
-    })),
-  );
+    await tx
+      .insert(craneZones)
+      .values(
+        CRANE_ZONES.map((zone, index) => ({
+          code: zone.code,
+          sortOrder: index,
+          label: zone.label,
+          coords: zone.coords,
+          porteeM: zone.porteeM,
+          constraints: zone.constraints,
+          verdict: zone.verdict,
+        })),
+      )
+      .onConflictDoNothing();
 
-  await db.insert(conditions).values(
-    CONDITIONS.map((condition, index) => ({
-      code: condition.code,
-      sortOrder: index,
-      echelon: condition.echelon,
-      content: condition.content,
-      responsible: condition.responsible,
-      imputation: condition.imputation,
-      delay: condition.delay,
-    })),
-  );
+    await tx
+      .insert(conditions)
+      .values(
+        CONDITIONS.map((condition, index) => ({
+          code: condition.code,
+          sortOrder: index,
+          echelon: condition.echelon,
+          content: condition.content,
+          responsible: condition.responsible,
+          imputation: condition.imputation,
+          delay: condition.delay,
+        })),
+      )
+      .onConflictDoNothing();
 
-  await db.insert(options).values(
-    OPTIONS.map((option, index) => ({
-      code: option.code,
-      sortOrder: index,
-      name: option.name,
-      principle: option.principle,
-      advantages: option.advantages,
-      residualRisks: option.residualRisks,
-      priority: option.priority,
-    })),
-  );
+    await tx
+      .insert(options)
+      .values(
+        OPTIONS.map((option, index) => ({
+          code: option.code,
+          sortOrder: index,
+          name: option.name,
+          principle: option.principle,
+          advantages: option.advantages,
+          residualRisks: option.residualRisks,
+          priority: option.priority,
+        })),
+      )
+      .onConflictDoNothing();
 
-  await db.insert(costs).values(
-    COSTS.map((cost, index) => ({
-      code: cost.code,
-      sortOrder: index,
-      label: cost.label,
-      amountMin: cost.amountMin,
-      amountMax: cost.amountMax,
-      hypothesis: cost.hypothesis,
-    })),
-  );
+    await tx
+      .insert(costs)
+      .values(
+        COSTS.map((cost, index) => ({
+          code: cost.code,
+          sortOrder: index,
+          label: cost.label,
+          amountMin: cost.amountMin,
+          amountMax: cost.amountMax,
+          hypothesis: cost.hypothesis,
+        })),
+      )
+      .onConflictDoNothing();
 
-  await db.insert(repoAssets).values(
-    REPO_ASSETS.map((asset, index) => ({
-      code: asset.code,
-      sortOrder: index,
-      label: asset.label,
-      detail: asset.detail,
-      metric: asset.metric,
-      verdict: asset.verdict,
-    })),
-  );
+    await tx
+      .insert(repoAssets)
+      .values(
+        REPO_ASSETS.map((asset, index) => ({
+          code: asset.code,
+          sortOrder: index,
+          label: asset.label,
+          detail: asset.detail,
+          metric: asset.metric,
+          verdict: asset.verdict,
+        })),
+      )
+      .onConflictDoNothing();
 
-  await db.insert(profilePoints).values(PROFILE_POINTS);
+    await tx.insert(profilePoints).values(PROFILE_POINTS).onConflictDoNothing();
+  });
 
   globalForSeed.__passerelleSeeded = true;
 }
 
 /** Réaligne les zones G1–G6 déjà en base sur les données du dossier. */
 async function syncCraneZones() {
+  if (!db) return;
   for (const zone of CRANE_ZONES) {
     await db
       .update(craneZones)
@@ -207,6 +237,7 @@ async function syncCraneZones() {
 
 /** Une seule exécution par processus, partagée entre les lectures simultanées. */
 export function ensureSeeded() {
+  if (!db) return Promise.resolve();
   globalForSeed.__passerelleSeedPromise ??= (async () => {
     try {
       await seedIfEmpty();
@@ -224,6 +255,7 @@ async function readAll<T>(
   run: () => Promise<T[]>,
   fallback: () => T[],
 ): Promise<T[]> {
+  if (!db) return fallback();
   try {
     await ensureSeeded();
     const rows = await run();
@@ -242,7 +274,7 @@ const withId = <T,>(item: T, index: number): T & { id: number } => ({
 
 export async function getSupports(): Promise<Support[]> {
   return readAll<Support>(
-    () => db.select().from(supports).orderBy(asc(supports.sortOrder)),
+    () => requireDb().select().from(supports).orderBy(asc(supports.sortOrder)),
     () =>
       SUPPORTS.map((support, index) => ({
         ...withId(support, index),
@@ -254,7 +286,7 @@ export async function getSupports(): Promise<Support[]> {
 export async function getNetworkConflicts(): Promise<NetworkConflict[]> {
   return readAll<NetworkConflict>(
     () =>
-      db
+      requireDb()
         .select()
         .from(networkConflicts)
         .orderBy(asc(networkConflicts.supportCode), asc(networkConflicts.sortOrder)),
@@ -271,7 +303,7 @@ export async function getNetworkConflicts(): Promise<NetworkConflict[]> {
 
 export async function getReserves(): Promise<Reserve[]> {
   return readAll<Reserve>(
-    () => db.select().from(reserves).orderBy(asc(reserves.sortOrder)),
+    () => requireDb().select().from(reserves).orderBy(asc(reserves.sortOrder)),
     () =>
       RESERVES.map((reserve, index) => ({
         ...withId(
@@ -288,7 +320,7 @@ export async function getReserves(): Promise<Reserve[]> {
 
 export async function getRisks(): Promise<Risk[]> {
   return readAll<Risk>(
-    () => db.select().from(risks).orderBy(asc(risks.id)),
+    () => requireDb().select().from(risks).orderBy(asc(risks.id)),
     () =>
       RISKS.map((risk, index) => ({
         ...withId(
@@ -307,7 +339,7 @@ export async function getRisks(): Promise<Risk[]> {
 
 export async function getCraneZones(): Promise<CraneZone[]> {
   return readAll<CraneZone>(
-    () => db.select().from(craneZones).orderBy(asc(craneZones.sortOrder)),
+    () => requireDb().select().from(craneZones).orderBy(asc(craneZones.sortOrder)),
     () =>
       CRANE_ZONES.map((zone, index) => ({
         ...withId(zone, index),
@@ -318,7 +350,7 @@ export async function getCraneZones(): Promise<CraneZone[]> {
 
 export async function getConditions(): Promise<Condition[]> {
   return readAll<Condition>(
-    () => db.select().from(conditions).orderBy(asc(conditions.sortOrder)),
+    () => requireDb().select().from(conditions).orderBy(asc(conditions.sortOrder)),
     () =>
       CONDITIONS.map((condition, index) => ({
         ...withId(condition, index),
@@ -329,7 +361,7 @@ export async function getConditions(): Promise<Condition[]> {
 
 export async function getOptions(): Promise<OptionRow[]> {
   return readAll<OptionRow>(
-    () => db.select().from(options).orderBy(asc(options.sortOrder)),
+    () => requireDb().select().from(options).orderBy(asc(options.sortOrder)),
     () =>
       OPTIONS.map((option, index) => ({
         ...withId(option, index),
@@ -340,7 +372,7 @@ export async function getOptions(): Promise<OptionRow[]> {
 
 export async function getCosts(): Promise<CostRow[]> {
   return readAll<CostRow>(
-    () => db.select().from(costs).orderBy(asc(costs.sortOrder)),
+    () => requireDb().select().from(costs).orderBy(asc(costs.sortOrder)),
     () =>
       COSTS.map((cost, index) => ({
         ...withId(cost, index),
@@ -351,7 +383,7 @@ export async function getCosts(): Promise<CostRow[]> {
 
 export async function getRepoAssets(): Promise<RepoAsset[]> {
   return readAll<RepoAsset>(
-    () => db.select().from(repoAssets).orderBy(asc(repoAssets.sortOrder)),
+    () => requireDb().select().from(repoAssets).orderBy(asc(repoAssets.sortOrder)),
     () =>
       REPO_ASSETS.map((asset, index) => ({
         ...withId(asset, index),
@@ -362,12 +394,13 @@ export async function getRepoAssets(): Promise<RepoAsset[]> {
 
 export async function getProfilePoints(): Promise<ProfilePoint[]> {
   return readAll<ProfilePoint>(
-    () => db.select().from(profilePoints).orderBy(asc(profilePoints.seq)),
+    () => requireDb().select().from(profilePoints).orderBy(asc(profilePoints.seq)),
     () => PROFILE_POINTS.map((point, index) => withId(point, index)) as ProfilePoint[],
   );
 }
 
 export async function getReserveEvents(): Promise<ReserveEvent[]> {
+  if (!db) return [];
   try {
     await ensureSeeded();
     return await db
@@ -387,14 +420,15 @@ export async function updateReserve(
   note: string,
   author: string,
 ): Promise<Reserve | null> {
+  const database = requireDb();
   await ensureSeeded();
-  const [current] = await db
+  const [current] = await database
     .select()
     .from(reserves)
     .where(eq(reserves.code, code));
   if (!current) return null;
 
-  const [updated] = await db
+  const [updated] = await database
     .update(reserves)
     .set({
       status,
@@ -404,7 +438,7 @@ export async function updateReserve(
     .where(eq(reserves.code, code))
     .returning();
 
-  await db.insert(reserveEvents).values({
+  await database.insert(reserveEvents).values({
     reserveCode: code,
     fromStatus: current.status,
     toStatus: status,

@@ -16,6 +16,7 @@ const NAV = [
   { href: "/reserves", label: "Réserves" },
   { href: "/risques", label: "Risques & grutage" },
   { href: "/levage", label: "Faisabilité levage" },
+  { href: "/scenarios", label: "Scénarios profondeur" },
   { href: "/profil", label: "Profil en long" },
   { href: "/arbitrage", label: "Arbitrage" },
   { href: "/depot", label: "Dépôt GitHub" },

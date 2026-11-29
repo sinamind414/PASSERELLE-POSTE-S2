@@ -10,13 +10,17 @@ export const PROJECT = {
   contractor: "ENCC (marché EPC signé)",
   marketAmountMDA: 260,
   stage: "Esquisse — avant études BPE / travaux",
-  reference: "RIZ/DT/S2-2026-V5.1",
+  reference: "RIZ/DT/S2-2026-V5.1 + Additif DXF RIZ 26/11/2026",
   analysisPeriod: "22 → 27 novembre 2026",
-  analysisDate: "27/11/2026",
+  analysisDate: "29/11/2026",
   closing:
     "Le dossier disponible ne permet pas encore de démontrer la compatibilité de la solution actuelle avec l'exploitation du corridor S2, sa constructibilité et sa démontabilité future. Il convient de lever en priorité les exigences fonctionnelles (S0), puis de comparer des solutions techniquement documentées sur un même niveau de sécurité et de service. Cette position ne constitue ni une déclaration d'infaisabilité générale d'une passerelle ni une validation anticipée de la variante au sol.",
   headline:
     "L'implantation des semelles est impossible en l'état : 11 des 15 appuis entrent en collision directe (0,04 m à 1,19 m) avec des réseaux enterrés actifs, 2 encadrent la conduite 42\" Brut sur un talus à 20,2 %, 1 jouxte la voie ferrée, et une seule (P4) est dégagée — alors qu'aucune profondeur (Z) n'est renseignée dans le plan (Z = 0,000 m).",
+  hseAlert:
+    "Tant que les conditions de coactivité sur 24 mois (plus de 2 190 pics de relève et déplacement des bus devant le Poste S2) et les cheminements provisoires des cycles futurs ne sont pas démontrés, la réalisation puis chaque cycle de démontage/remontage exposent le personnel piéton à un risque grave, voire mortel, nettement supérieur à la situation actuelle sans passerelle (EA > E0 et EB = E0' + E_levage > E0).",
+  strategicContext:
+    "Artère vitale de la Zone Industrielle d'Arzew (ZIA) desservant les complexes GL1/Z et GL2/Z (acheminement de chaudières lourdes), ainsi que les extensions d'AOA et de GL3/Z (convois hors-gabarit jusqu'à 14,00 m).",
 };
 
 export const STATUS_LABELS: Record<string, string> = {
@@ -219,7 +223,7 @@ export const SUPPORTS: SeedSupport[] = [
     branch: "Coupe B–B — Rampe en U",
     zone: "Branche Sud",
     abscisse: "X 86,63 ; Y 89,90",
-    terrain: "Plateau NE (+28,00 m)",
+    terrain: "Rive NE (+22,8 m)",
     slope: "—",
     status: "impossible",
     verdict: "IMPOSSIBLE — collision directe",
@@ -247,7 +251,7 @@ export const SUPPORTS: SeedSupport[] = [
     branch: "Coupe B–B — Rampe en U",
     zone: "Branche Sud",
     abscisse: "X 100,61 ; Y 89,52",
-    terrain: "Plateau NE",
+    terrain: "Rive NE (~+22,8 m)",
     slope: "—",
     status: "impossible",
     verdict: "IMPOSSIBLE",
@@ -268,7 +272,7 @@ export const SUPPORTS: SeedSupport[] = [
     branch: "Coupe B–B — Rampe en U",
     zone: "Branche Sud",
     abscisse: "X 112,61 ; Y 89,22",
-    terrain: "Plateau NE",
+    terrain: "Rive NE (~+22,8 m)",
     slope: "—",
     status: "impossible",
     verdict: "IMPOSSIBLE",
@@ -289,7 +293,7 @@ export const SUPPORTS: SeedSupport[] = [
     branch: "Coupe B–B — Rampe en U",
     zone: "Branche Sud",
     abscisse: "X 124,60 ; Y 88,93",
-    terrain: "Plateau NE",
+    terrain: "Rive NE (~+22,8 m)",
     slope: "—",
     status: "impossible",
     verdict: "IMPOSSIBLE",
@@ -310,7 +314,7 @@ export const SUPPORTS: SeedSupport[] = [
     branch: "Coupe B–B — Rampe en U",
     zone: "Branche Sud",
     abscisse: "X 136,59 ; Y 88,50",
-    terrain: "Plateau NE",
+    terrain: "Rive NE (~+22,8 m)",
     slope: "—",
     status: "impossible",
     verdict: "IMPOSSIBLE",
@@ -331,7 +335,7 @@ export const SUPPORTS: SeedSupport[] = [
     branch: "Coupe B–B — Rampe en U",
     zone: "Demi-tour Est 180°",
     abscisse: "X 143,39 ; Y 93,10",
-    terrain: "Plateau NE",
+    terrain: "Rive NE (~+22,8 m)",
     slope: "—",
     status: "impossible",
     verdict: "IMPOSSIBLE",
@@ -352,7 +356,7 @@ export const SUPPORTS: SeedSupport[] = [
     branch: "Coupe B–B — Rampe en U",
     zone: "Branche Nord",
     abscisse: "X 138,70 ; Y 98,60",
-    terrain: "Plateau NE",
+    terrain: "Rive NE (~+22,8 m)",
     slope: "—",
     status: "impossible",
     verdict: "IMPOSSIBLE",
@@ -373,7 +377,7 @@ export const SUPPORTS: SeedSupport[] = [
     branch: "Coupe B–B — Rampe en U",
     zone: "Branche Nord",
     abscisse: "X 129,02 ; Y 99,28",
-    terrain: "Plateau NE",
+    terrain: "Rive NE (~+22,8 m)",
     slope: "—",
     status: "impossible",
     verdict: "IMPOSSIBLE",
@@ -401,7 +405,7 @@ export const SUPPORTS: SeedSupport[] = [
     branch: "Coupe B–B — Rampe en U",
     zone: "Branche Nord",
     abscisse: "X 117,32 ; Y 100,28",
-    terrain: "Plateau NE",
+    terrain: "Rive NE (~+22,8 m)",
     slope: "—",
     status: "impossible",
     verdict: "IMPOSSIBLE",
@@ -441,14 +445,14 @@ export const RESERVES = [
   },
   {
     code: "R-02",
-    title: "12 réseaux à Z = 0, détection 3D, récolements & avis exploitants",
+    title: "55 calques réseaux RIZ (48 dans zone S2, Z=0 ou aberrants), détection 3D & avis exploitants",
     axis: "A — Implantation",
     responsible: "ENCC / Exploitants",
     proof: "Plan 3D certifié + avis écrits exploitants (Exploitation / HSE)",
     authority: "Exploitation / HSE",
     conditionCode: "S1",
     status: "ouvert",
-    statusNote: "Présomptions planimétriques uniquement (Z = 0,000 m).",
+    statusNote: "Additif DXF RIZ 26/11/2026 : 55 calques (48 dans zone S2, 33 à Z=0, 4 cotes aberrantes jusqu’à +2 524 m).",
   },
   {
     code: "R-03",
@@ -854,7 +858,7 @@ export const RISKS: SeedRisk[] = [
     probability: 2,
     gravity: 4,
     level: "Majeur",
-    linkedReserve: "R-01",
+    linkedReserve: "R-06",
   },
   {
     code: "C5",
@@ -1013,20 +1017,20 @@ export const OPTIONS = [
     principle:
       "Traversée aménagée : feux asservis aux relèves, barrières levantes automatiques, ralentisseurs, éclairage LED, CCTV, contrôle sûreté.",
     advantages:
-      "Gabarit aérien libre 24h/24, peu d'interférences réseaux. Enveloppe 15 à 35 M DA strictement indicative (économie > 225 M DA).",
+      "Gabarit aérien libre 24h/24, peu d'interférences réseaux. Enveloppe 15 à 35 M DA strictement indicative (à consolider par DQE).",
     residualRisks:
       "RISQUE MORTEL RÉSIDUEL véhicule/piéton (C4) : gestion poids lourds, pannes feux/barrières, accès secours, étude HSE et DQE obligatoires.",
-    priority: "Recommandée",
+    priority: "À instruire",
   },
   {
     code: "Option 4",
-    name: "Passage inférieur (Mémoire)",
+    name: "Passage inférieur (Écartée)",
     principle:
       "Franchissement souterrain piéton (dalot béton de faible dénivelé ~3,5 m).",
     advantages: "Gabarit aérien illimité et séparation physique permanente.",
     residualRisks:
-      "Faisabilité fortement conditionnée aux 12 réseaux enterrés (dévoiements lourds) et à la nappe/drainage.",
-    priority: "Mémoire",
+      "INCOMPATIBLE avec la contrainte site « 0 réseau déplaçable » : un dalot à −3,5 m coupe frontalement les 12 réseaux enterrés actifs (42\" Brut, gaz RGG3, UDE RIZ, HTA 30 kV, fibre).",
+    priority: "Écartée",
   },
 ];
 
@@ -1250,41 +1254,41 @@ export const PROFILE_POINTS = (profileSample as Record<string, number>[]).map(
 );
 
 /* ----------------------------------------------------------------------- */
-/* Analyse critique — démonstration ABC (RIZ/DT/S2-2026-DEM-01)             */
+/* Analyse critique — démonstration ABC consolidée (RIZ/DT/S2-2026-DEM-01-V2) */
 /* ----------------------------------------------------------------------- */
 
 export const ABC_THESIS =
-  "Parce que la passerelle est conçue démontable pour laisser passer des convois de 14,00 m, elle sera absente pendant chaque démontage ; or, pendant son absence, le piéton retraverse au sol — exactement là et comme aujourd'hui — mais cette fois au milieu des grues, des charges suspendues et du chantier. L'ouvrage ne supprime donc pas le risque piéton : il l'interrompt, et à chaque interruption il l'aggrave.";
+  "Parce que la passerelle est conçue démontable pour laisser passer des convois de 14,00 m, elle sera absente pendant chaque démontage ; or, pendant son absence, le piéton retraverse au sol — dans un trafic industriel dévié et comprimé — mais cette fois au milieu des grues, des charges suspendues et du chantier. L'ouvrage ne supprime donc pas le risque piéton : il l'interrompt, et à chaque interruption il l'aggrave.";
 
 export const ABC_PREMISES = [
   {
     code: "P1",
-    text: "La passerelle du marché est démontable : c'est la fonction annoncée par l'esquisse et le contrat.",
-    piece: "Esquisse ENCC 24/11 ; R-06 / S7a",
+    text: "La passerelle projetée est conçue démontable : c'est la fonction annoncée par l'esquisse (exigence contractuelle à vérifier au CPS/CCAP, question C-01).",
+    piece: "Esquisse ENCC 24/11 ; C-01 / R-06 / S7a",
   },
   {
     code: "P2",
-    text: "Des convois de 14,00 m doivent passer sur l'axe S2, sous un tirant d'air de 4,40 à 4,80 m : le passage exige donc de libérer le corridor.",
+    text: "Des convois de 14,00 m doivent transiter sur l'axe S2 (chaudières GL1/Z–GL2/Z, extensions AOA et GL3/Z) sous un tirant d'air de 4,40 à 4,80 m : le passage exige donc de libérer le corridor.",
     piece: "B0* ; S0 (à confirmer par écrit sous 48 h)",
   },
   {
     code: "P3",
-    text: "Passages de convois + ouvrage démontable ⇒ cycles répétés de démontage/remontage, dont la fréquence découle de l'historique convois.",
-    piece: "S0 ; R-06",
+    text: "Passages de convois hors-gabarit + ouvrage démontable ⇒ cycles répétés de démontage/remontage, dont la fréquence découle de l'historique réel des convois sur 5–10 ans.",
+    piece: "S0 ; R-06 / S7a",
   },
   {
     code: "P4",
-    text: "À chaque cycle, la passerelle est indisponible : trois durées distinctes (demande → libération du corridor ; fermeture réelle de la 2×2 ; indisponibilité piéton), scénario 7 à 12 jours, soit 140 à 240 jours cumulés pour 20 cycles.",
+    text: "À chaque cycle, la passerelle est indisponible : trois durées distinctes (demande → libération du corridor ; fermeture réelle de la 2×2 ; indisponibilité piéton), scénario 7 à 12 jours, soit 140 à 240 jours cumulés d'opérations pour 20 cycles.",
     piece: "Avis V5.1 §6.1",
   },
   {
     code: "P5",
-    text: "Pendant cette indisponibilité, le piéton retraverse au sol — à proximité de grues 300–400 T, de charges suspendues, du stockage et des transports, alors qu'aucune des 6 zones de grutage n'est démontrée sûre et que la seule zone utilisable (G3) est sur la 2×2 voies.",
+    text: "Pendant cette indisponibilité, le piéton retraverse au sol à proximité de grues 300–400 T, de charges suspendues et du stockage, alors que 0/6 zone de grutage n'est démontrée sûre et que la seule zone située dans le rayon indicatif de 26 m (G3) est sur la 2×2 voies.",
     piece: "A7 / R-04 ; C3 / R-05",
   },
   {
     code: "P6",
-    text: "La réalisation dure 24 mois (hypothèse à confirmer par le planning ENCC), avec coactivité engins lourds, bus du personnel et piétons aux relèves (plus de 2 190 pics, hypothèse).",
+    text: "La réalisation dure 24 mois (hypothèse à confirmer par le planning ENCC), avec coactivité engins lourds, bus du personnel déplacés et piétons aux relèves (plus de 2 190 pics, hypothèse).",
     piece: "C1 / R-05",
   },
 ];
@@ -1295,42 +1299,41 @@ export const ABC_DEMONSTRATION = [
     title: "Situation de référence (aujourd'hui, sans passerelle)",
     formula: "E0",
     body: "Le piéton traverse la 2×2 voies au sol, sous le trafic industriel (bus, camions), sans zone de levage, sans charge suspendue, sans chantier. C'est le risque que le projet veut supprimer.",
-    verdict: "Référence",
+    verdict: "Référence (E0)",
   },
   {
     code: "EA",
     title: "Axe A — Pendant la réalisation (24 mois, hyp.)",
-    formula: "EA = E0 + E chantier",
-    body: "Les flux piétons sont maintenus ou déplacés en périphérie, au contact des terrassements, des camions et des grues, aux relèves de jour et de nuit (angles morts, traversées improvisées, évacuations bloquées).",
-    verdict: "EA > E0 — exposition supérieure pendant deux ans",
+    formula: "EA = E0 + E_chantier > E0",
+    body: "Les flux piétons et les arrêts de bus devant le Poste S2 sont maintenus ou déplacés en périphérie, au contact des terrassements (11/15 appuis croisant 12 réseaux actifs à Z = 0), des camions et des grues, aux relèves de jour et de nuit (angles morts, traversées improvisées, évacuations gênées).",
+    verdict: "SUPÉRIEURE — exposition aggravée pendant deux ans",
   },
   {
     code: "EB",
     title: "Axe B — Pendant chaque cycle de démontage/remontage",
-    formula: "EB = E0 + E levage",
-    body: "La passerelle disparaît plusieurs jours : le piéton retrouve intact le risque E0, augmenté de celui du levage (grues 300–400 T, charges suspendues). 20 cycles sur 10 ans = 20 fois ce surplus, soit 140 à 240 jours cumulés de traversée au sol en zone de levage.",
-    verdict: "EB > E0 — répété à chaque cycle",
+    formula: "EB = E0' + E_levage > E0",
+    body: "La passerelle disparaît plusieurs jours. Même si la 2×2 voies est fermée au droit du levage (G3), le trafic industriel et les bus de relève ne disparaissent pas : ils sont déviés, comprimés ou reportés près du chantier (E0' > 0), et s'y cumule le risque mortel des grues 300–400 T et charges suspendues (E_levage). Répété à chaque cycle (140 à 240 jours cumulés d'opérations pour 20 cycles).",
+    verdict: "NETTEMENT SUPÉRIEURE — répétée à chaque cycle",
   },
   {
     code: "EC",
     title: "Axe C — Pendant l'exploitation normale",
-    formula: "EC = E0 × (1 − taux d'usage) + E propre",
-    body: "La passerelle ne réduit E0 que si elle est réellement utilisée : parcours de 84 m, dénivelé 5,0–5,5 m, pente 7,6–8,4 % non conforme PMR, vent à +33,6 m, issue unique. Le bénéfice est partiel et suspendu pendant chaque cycle.",
-    verdict: "Réduction partielle et interrompue",
+    formula: "EC = E0 × (1 − taux d'usage) + E_propre",
+    body: "La passerelle ne réduit E0 que si elle est réellement empruntée : traversée 25,00 + 38,77 m + rampe en U 65,7 m (~130 m développés hors accès bus, pente moyenne 7,6–8,4 % ; accessibilité PMR non démontrée — rampe hors norme, bloc ascenseur à clarifier) et risques propres (vent côtier sur tablier exposé dont la cote reste à fixer par S2, issue unique / SSI, fermetures pour maintenance).",
+    verdict: "Réduction partielle et systématiquement interrompue par les cycles",
   },
 ];
 
 export const ABC_CONCLUSION =
-  "Telle que conçue — démontable — la passerelle ne supprime pas le risque piéton : elle l'interrompt. Et à chaque interruption, le piéton retrouve exactement le risque qu'on voulait lui retirer, augmenté de celui des grues. Une infrastructure de sécurisation ne doit pas créer, pendant sa construction, son exploitation ou sa maintenance, de nouveaux risques mécaniques et opérationnels supérieurs aux risques qu'elle est destinée à prévenir. Sur les axes A et B, c'est pourtant, en l'état, l'effet démontré de la conception proposée.";
+  "Telle que conçue — démontable — la passerelle ne supprime pas le risque piéton : elle l'interrompt. Et à chaque interruption, le piéton retrouve une traversée au sol dégradée, augmentée du risque mortel des grues et des charges suspendues. Une infrastructure de sécurisation ne doit pas créer, pendant sa construction, son exploitation ou sa maintenance, de nouveaux risques mécaniques et opérationnels supérieurs aux risques qu'elle est destinée à prévenir. Sur les axes A et B, c'est pourtant l'effet objectivement démontré de la conception actuelle.";
 
 export const ABC_ROBUSTNESS =
-  "L'inégalité EB > E0 ne dépend d'aucun chiffre : elle tient au seul fait que, pendant un cycle, le piéton traverse au sol et que des levages lourds ont lieu au même endroit. Les valeurs (24 mois, 7–12 jours, nombre de cycles) ne changent pas le sens de l'inégalité, seulement son ampleur. La démonstration est donc robuste même avant consolidation des hypothèses.";
+  "Indépendance vis-à-vis des chiffres : le sens des inégalités (EA > E0 et EB > E0) ne dépend ni de la durée exacte du chantier ni du nombre exact de cycles, mais du seul fait que le piéton traverse au sol au contact des levages lourds. Réponse au bilan cumulé (principe ALARP / règles d'or SONATRACH) : en industrie pétrochimique, il est interdit de compenser un risque mortel aigu inacceptable (24 mois de SIMOPS sur 12 réseaux actifs + levages récurrents près des piétons) par une moyenne statistique sur les jours normaux, dès lors qu'une élimination à la source existe (Option 0).";
 
 export const ABC_LIMITS = [
-  "E0 n'est pas encore mesuré : le comptage sur trois relèves (S6) donnera le taux d'usage réel et le rapport de détour ; cela change l'ampleur du bénéfice de l'axe C, pas le sens des inégalités A et B.",
-  "« 24 mois » et « 2 190 pics de relève » sont des hypothèses : planning ENCC et régime de relève à produire.",
-  "La fréquence des cycles découle de l'historique convois (S0) : c'est elle qui fixe le nombre de répétitions de EB.",
-  "Le rapport ne déclare aucune infaisabilité : il constate que, telle que conçue, la fonction démontable produit l'effet décrit, et que d'autres conceptions (surélevée, mobile, non démontable avec déviation, suppression de traversée) ne le produisent pas.",
+  "E0 n'est pas encore mesuré : le comptage sur trois relèves (S6) donnera le taux d'usage réel et le rapport de détour ; cela précise l'ampleur du bénéfice de l'axe C, pas le sens des inégalités A et B.",
+  "« 24 mois », « 2 190 pics de relève » et « 20 cycles / 10 ans » sont des hypothèses d'instruction : planning ENCC, régime de relève et historique certifié convois (S0) à produire.",
+  "Le présent rapport ne déclare aucune infaisabilité générale : il constate que, telle que conçue aujourd'hui, la fonction démontable produit l'aggravation décrite, alors que d'autres conceptions (suppression de traversée, ouvrage fixe avec déviation ou conception mobile sans grutage lourd) permettent d'éviter cet écueil.",
 ];
 
 export const CONTRACT_QUESTIONS = [
@@ -1413,23 +1416,56 @@ export const PIECES_REFERENCE = [
     usage:
       "Analyse de convergence sur les conflits réseaux, le gabarit convois et les contraintes de levage.",
   },
+  {
+    code: "P9",
+    title: "Nouveau fond DXF SONATRACH RIZ du 26/11/2026 (leve topographique arzew sonatrach callé ZI-ENCC + Ouvrages souterrains 26112026.dxf — 3,23 Mo)",
+    usage:
+      "Fond géoréférencé (262 points ALT, 3 stations G.1/R.12/Z.147) révélant 55 calques réseaux nommés (48 dans le corridor S2) : 2e pipe 42\" GZ3→GL1Z, EAU.30P SEOR, EAU-FERGOUG Ø900, EAU chelef Ø800, 5 HTA 30 kV actives, 21 Télécom/FO, anti-incendie et HT 60/220 kV GRTE projetée (33 à Z=0, 4 cotes aberrantes).",
+  },
 ];
 
+export const RIZ_DXF_AUDIT = {
+  filename: "leve topographique arzew sonatrach callé ZI-ENCC + Ouvrages souterrains 26112026.dxf",
+  date: "26/11/2026",
+  totalLayers: 55,
+  corridorLayers: 48,
+  surveyPoints: 262,
+  zZeroCount: 33,
+  zTerrainCount: 18,
+  zAberrantCount: 4,
+  zAberrantDetail: "+2 524,29 m (PY32→PY33), +69,91 m (42\" Brut), +57,47 m (FO PY33), −0,65 m (PY33→PY88)",
+  categories: [
+    { label: "Hydrocarbures & Gaz", total: 3, corridor: 3, detail: "HY-42P-BRUT_SPM (P1: 2,75 m), NOUVEAU HY-42p GZ3→GL1Z (P12: 0,79 m), Gaz RGG3 projeté (G4/G5: 0 m)." },
+    { label: "Eau industrielle & Anti-incendie", total: 8, corridor: 8, detail: "EAU chelef Ø800 (G1/G2: 0 m), EAU.30P SEOR (P13: 0,32 m), 2×20\" UDE (P14: 0,04 m), EAU-FERGOUG Ø900 (s≈84 m), D250, Anti-incendie (s≈101 m)." },
+    { label: "Électricité HTA 30 kV", total: 6, corridor: 6, detail: "5 liaisons 30 kV actives (P6: 0,84 m ; P7–P11: 0,29–1,64 m ; G3: 0,1 m) + 1 HTA hors service." },
+    { label: "Ligne HT 60/220 kV GRTE", total: 1, corridor: 1, detail: "E 60 202 kv GRTE projeté (G6: 0,0 m) — statut projeté confirmé, tension et délai à viser par GRTE." },
+    { label: "Électricité BT / Éclairage / Terre", total: 9, corridor: 8, detail: "2 feeders éclairage TPC (P5: 0,09–0,14 m), armoires PY32/33/88, mise à terre, 1 câble électrique non identifié." },
+    { label: "Télécom & Fibres Optiques", total: 27, corridor: 21, detail: "8 F.O TELESURV, FO DRIZ DCS, 2 FO STH DG, Algérie Télécom, 3 RTO GPL-GAZ, 10 multipaires TELECOM ENG (P6–P11)." },
+    { label: "Assainissement", total: 1, corridor: 1, detail: "Buses d'assainissement, fossé en béton, fil d'eau et protection béton." },
+  ],
+};
+
+/** Cinq décisions opérationnelles alignées sur l'Avis V5.1 et le Rapport Démonstratif DEM-01-V2 (numérotation unifiée Options 0 à 4). */
 export const ARBITRATION_DECISIONS = [
   {
     code: "Décision n° 1",
-    title: "Suspension immédiate de la passerelle aérienne ENCC",
-    body: "Refuser le visa « Bon Pour Exécution » de l'ouvrage aérien en l'état et écarter définitivement l'approche « passerelle démontable », incompatible avec la sécurité des réseaux actifs et la disponibilité de l'axe logistique d'Arzew.",
+    title: "Trancher le préalable S0 sous 48 heures (Exploitation / Logistique RIZ)",
+    body: "Confirmer par écrit le besoin réel de 14,00 m (chaudières GL1/Z–GL2/Z, extensions AOA et GL3/Z), l'historique des convois sur 5 à 10 ans, le maillon faible sur l'ensemble de l'itinéraire, le délai maximal admissible de libération du corridor et l'existence d'une déviation permanente.",
   },
   {
     code: "Décision n° 2",
-    title: "Lancement de l'Option 1 (Sécurisation globale au sol — Recommandée)",
-    body: "Réorganiser les points de dépose/reprise des bus du personnel au Poste S2 pour supprimer au maximum la traversée à pied de la 2×2 voies, et équiper le passage résiduel d'un dispositif industriel complet (feux tricolores synchronisés aux créneaux de relève, barrières levantes automatiques, ralentisseurs normalisés, éclairage LED renforcé, vidéosurveillance et contrôle sûreté permanent). Coût estimé : 15 à 35 M DA (économie > 225 M DA), gabarit aérien illimité 24h/24 et zéro conflit réseaux.",
+    title: "Écarter la démontabilité lourde si S0 exige une disponibilité immédiate sans déviation",
+    body: "Si une libération rapide du corridor est exigée sans déviation permanente, un démontage de plusieurs jours par grues 300–400 T est incompatible avec la logistique ZIA et les règles HSE : la fonction démontable doit être écartée par conception (Option 0, Option 2 surélevée/mobile ou Option 3 sous étude HSE).",
   },
   {
     code: "Décision n° 3",
-    title: "Alternative dénivelée éventuelle (Option 2 — Passage inférieur sous réserve)",
-    body: "Si un franchissement dénivelé est maintenu à terme, privilégier exclusivement l'étude comparative d'un passage souterrain piéton (dalot/trémie béton de faible dénivelé ~3,5 m), seul ouvrage préservant un ciel aérien infini, sous condition stricte d'un levé 3D géoréférencé et d'une étude de faisabilité de dévoiement des réseaux enterrés.",
+    title: "Instruire en priorité l'Option 0 (Suppression de la traversée — Quais bus)",
+    body: "Réorganiser les quais de dépose et reprise des bus du bon côté du Poste S2 afin d'éliminer le danger à la source sans bloquer le ciel aérien ni creuser sur les 12 réseaux actifs, en parallèle d'un comparatif multicritère équilibré incluant l'Option 2 (variantes) et l'Option 3 (sécurisation au sol sous validation HSE du risque résiduel C4).",
+  },
+  {
+    code: "Décision n° 4",
+    title: "Maintenir PA-1 → PA-4 et notifier formellement les réserves R-01 → R-12",
+    body: "Ne pas valider l'esquisse en l'état, notifier sans attendre les 12 réserves à l'ENCC dans le délai contractuel (prévention du risque d'approbation tacite C-03), saisir Contrats/Juridique (C-01 à C-04) et contrôler sur pièces l'engagement ENCC A-01 du 11/12/2026.",
   },
 ];
 
@@ -1479,7 +1515,7 @@ export const META_ANALYSIS = {
   strengths: [
     "Traçabilité complète : registre unifié R-01 → R-12, conditions S0 → S8, points d'arrêt PA-1 → PA-4, correspondances en annexe pour éviter toute ambiguïté de numérotation.",
     "Chaîne quantitative scriptée : extractions DXF reproductibles (parse_dxf, extract_passerelle), distances mesurées depuis les axes des poteaux, profil en long de 300 points.",
-    "Démonstration logique indépendante des chiffres : l'inégalité EB > E0 tient à la seule coexistence piéton/levage, robuste avant consolidation des hypothèses.",
+    "Démonstration logique indépendante des chiffres : les inégalités EA > E0 et EB > E0 tiennent à la coexistence piéton/chantier/levage, et le principe ALARP interdit de compenser un risque mortel aigu par une moyenne statistique.",
     "Posture d'instruction assumée : l'avis instruit les faits et formule des conditions vérifiables sans usurper l'arbitrage du Maître d'Ouvrage.",
     "Contrôle qualité des données : refus documenté de fusionner les levés non recalables (écart 53–208 m), géoréférencement à deux points de contrôle.",
   ],
@@ -1488,6 +1524,6 @@ export const META_ANALYSIS = {
     "Présomptions planimétriques : 12 calques réseaux à Z = 0,000 m — les collisions « 0 m » ne sont pas des preuves de collision 3D (réserve R-02).",
     "Hypothèses non consolidées : masse de travée 45–70 T, grue 300–400 T, durées 7–12 j, coûts 6,2–13,5 M DA/cycle — ordres de grandeur à confirmer par DQE.",
     "Tronçon topographique de ~48–60 m sur la 2×2 voies sans points levés et 2 stations sans coordonnées (X, Y, Z).",
-    "Versions multiples de documents (avis V1 → V5.1, trois variantes de l'avis faisabilité) : risque de confusion sans gestion stricte des indices.",
+    "Versions multiples de documents (avis V1 → V5.1, trois variantes de l'avis faisabilité) : gestion stricte des indices indispensable avant diffusion.",
   ],
 };

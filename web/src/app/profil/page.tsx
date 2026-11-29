@@ -100,7 +100,8 @@ export default async function ProfilPage() {
 
       <Panel
         title="Profil terrain naturel / tablier"
-        tag="sky"
+        tag="CSV 300 PTS"
+        tone="sky"
         subtitle="Z sol (bleu) et Z tablier (ambre) — aire remplie entre le tablier et la base du levé"
       >
         <svg
@@ -183,8 +184,9 @@ export default async function ProfilPage() {
       <div className="grid gap-4 lg:grid-cols-3">
         <Panel
           className="lg:col-span-2"
-          title="Garde au sol disponible"
-          tag="amber"
+          title="Garde au sol disponible (série CSV)"
+          tag="PROFIL INCLINÉ"
+          tone="amber"
           subtitle="Hauteur libre sous tablier issue du levé — comparée au gabarit de convoi de 14,00 m annoncé"
         >
           <svg
@@ -265,29 +267,29 @@ export default async function ProfilPage() {
           </svg>
         </Panel>
 
-        <Panel title="Lecture technique" tag="red">
+        <Panel title="Précaution de lecture — Profil CSV vs 2×2 voies" tag="VIGILANCE R-07" tone="red">
           <div className="space-y-3">
+            <p className="rounded border border-amber-700/50 bg-amber-500/10 p-2.5 text-[11px] leading-relaxed text-amber-200">
+              <strong>Distinction indispensable en séance :</strong> ce fichier CSV
+              (84,0 m, tablier descendant de +27,20 m à +22,21 m) représente une coupe
+              inclinée d&apos;axe/rampe et <strong>ne doit pas être confondu</strong>{" "}
+              avec le tirant d&apos;air libre de la travée horizontale au-dessus de la
+              chaussée 2×2 voies (<strong>4,40 à 4,80 m</strong> dans l&apos;Avis V5.1,
+              soit un déficit de <strong>9,20 à 9,60 m</strong> face au gabarit de
+              convoi de 14,00 m).
+            </p>
             <p className="text-[12px] leading-relaxed text-slate-300">
-              La garde au sol extrapolée du levé culmine à{" "}
+              Sur cette série CSV continue, la garde culmine à{" "}
               <span className="mono text-emerald-300">
                 {gardeMax.toFixed(2).replace(".", ",")} m
               </span>{" "}
-              et descend à{" "}
+              en tête et descend à{" "}
               <span className="mono text-red-300">
                 {gardeMin.toFixed(2).replace(".", ",")} m
-              </span>
-              . Face à une exigence de gabarit de convoi de{" "}
-              <span className="mono text-amber-300">14,00 m</span>, le déficit
-              vertical s&apos;établit entre{" "}
-              <span className="mono text-red-300">
-                {(14 - gardeMax).toFixed(2).replace(".", ",")} m
               </span>{" "}
-              et{" "}
-              <span className="mono text-red-300">
-                {(14 - gardeMin).toFixed(2).replace(".", ",")} m
-              </span>{" "}
-              — cohérent avec l&apos;écart de 9,20 à 9,60 m documenté côté Poste S2
-              (réserve R-01 / condition S0).
+              en pied de rampe. La réconciliation altimétrique unique (F1/F2) et le
+              levé du tronçon de ~48–60 m sur la 2×2 voies demeurent exigés avant
+              études BPE (réserve R-07 / condition S2).
             </p>
             <div className="grid gap-3">
               <Field

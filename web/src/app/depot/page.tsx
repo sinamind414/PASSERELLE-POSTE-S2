@@ -3,6 +3,7 @@ import {
   GEOREF,
   RECALAGE,
   REPO_ASSETS,
+  RIZ_DXF_AUDIT,
   TOPO_COMPARISON,
 } from "@/lib/analysis-data";
 import { Field, Kpi, Panel, PageHeader } from "@/components/ui";
@@ -60,7 +61,8 @@ export default async function DepotPage() {
 
       <Panel
         title="Cartographie du contenu"
-        tag="slate"
+        tag="INVENTAIRE"
+        tone="slate"
         subtitle="Ce que contient réellement le dépôt, catégorie par catégorie"
       >
         <div className="grid gap-3 md:grid-cols-2">
@@ -100,7 +102,8 @@ export default async function DepotPage() {
         <Panel
           className="lg:col-span-3"
           title="Analyse des levés topographiques complémentaires (28/11/2026)"
-          tag="red"
+          tag="NON FUSIONNABLE"
+          tone="red"
           subtitle="Décision : les DXF supplémentaires ne remplacent pas le topo actuel"
         >
           <div className="scroll-thin overflow-x-auto">
@@ -142,7 +145,8 @@ export default async function DepotPage() {
         <Panel
           className="lg:col-span-2"
           title="Géoréférencement du stade"
-          tag="sky"
+          tag="WGS84 / DXF"
+          tone="sky"
           subtitle="Deux points de contrôle Google Maps / Earth Pro"
         >
           <p className="text-[11px] leading-relaxed text-slate-400">{GEOREF.note}</p>
@@ -166,7 +170,8 @@ export default async function DepotPage() {
 
       <Panel
         title="Repères non concordants : la limite documentaire majeure"
-        tag="amber"
+        tag="R-02 / R-07"
+        tone="amber"
         subtitle="topoexport_3D_modeling.dxf vs passerelle -Plan Masse2.dxf"
       >
         <div className="grid gap-3 md:grid-cols-2">
@@ -200,6 +205,43 @@ export default async function DepotPage() {
         </p>
       </Panel>
 
+
+      <Panel
+        title={`Additif — Nouveau plan DXF SONATRACH RIZ (${RIZ_DXF_AUDIT.date})`}
+        tag="55 CALQUES / 48 ZONE S2"
+        tone="red"
+        subtitle={`${RIZ_DXF_AUDIT.filename} · ${RIZ_DXF_AUDIT.surveyPoints} points ALT · ${RIZ_DXF_AUDIT.zZeroCount} calques à Z=0 · ${RIZ_DXF_AUDIT.zAberrantCount} cotes aberrantes`}
+      >
+        <div className="scroll-thin overflow-x-auto">
+          <table className="w-full min-w-[680px] border-collapse text-left text-[11px]">
+            <thead>
+              <tr className="border-b border-slate-700/70 text-[10px] uppercase tracking-wider text-slate-500">
+                <th className="py-2 pr-3 font-medium">Famille d&apos;ouvrages</th>
+                <th className="py-2 pr-3 font-medium">Total</th>
+                <th className="py-2 pr-3 font-medium">Zone S2</th>
+                <th className="py-2 font-medium">Ouvrages critiques révélés (0 réseau déplaçable)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {RIZ_DXF_AUDIT.categories.map((cat) => (
+                <tr key={cat.label} className="border-b border-slate-800/50 align-top text-slate-300">
+                  <td className="py-2 pr-3 font-medium text-slate-100">{cat.label}</td>
+                  <td className="mono py-2 pr-3 text-slate-400">{cat.total}</td>
+                  <td className="mono py-2 pr-3 text-red-300">{cat.corridor}</td>
+                  <td className="py-2 leading-relaxed text-slate-400">{cat.detail}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-3 rounded border border-amber-800/50 bg-amber-500/5 p-3 text-[11px] leading-relaxed text-amber-200">
+          Qualité altimétrique Z : {RIZ_DXF_AUDIT.zZeroCount} calques plats à Z = 0,000 m,{" "}
+          {RIZ_DXF_AUDIT.zTerrainCount} en cotes sol/mixtes et {RIZ_DXF_AUDIT.zAberrantCount}{" "}
+          cotes aberrantes ({RIZ_DXF_AUDIT.zAberrantDetail}). Aucune profondeur réelle n&apos;est
+          certifiée : la condition suspensive S1 et le point d&apos;arrêt PA-1 demeurent intégralement actifs.
+        </p>
+      </Panel>
+
       <Panel
         title="Ce que le dépôt démontre — et ce qu'il ne démontre pas"
         subtitle="Position consolidée issue de la relecture critique du dossier"
@@ -212,7 +254,7 @@ export default async function DepotPage() {
             <ul className="mt-2 space-y-1.5 text-[11px] leading-relaxed text-slate-300">
               <li>• 11/15 appuis en conflit planimétrique avec des réseaux actifs</li>
               <li>• Aucune des 6 zones de grue n&apos;est justifiée comme sûre</li>
-              <li>• Rampe en U incompatibilité géométrique avec l&apos;accessibilité PMR</li>
+              <li>• Rampe en U : incompatibilité géométrique avec l&apos;accessibilité PMR</li>
               <li>• Déficit vertical face à un gabarit de convoi de 14,00 m</li>
               <li>• Absence des profondeurs réseaux et des récolements 3D certifiés</li>
             </ul>

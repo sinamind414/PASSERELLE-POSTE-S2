@@ -35,7 +35,7 @@ const FACTS = [
   {
     figure: "1 / 6",
     zones: "G3",
-    text: "tient la portée (16,9 m) et ne touche que des réseaux électriques, négociables avec leur propriétaire. Elle impose de fermer la 2×2 voies.",
+    text: "tient la portée (16,9 m) mais repose sur le 30 kV (0 m) et le BT (0,5 m), tous deux non déplaçables : exige ponts de charge lourds, visas écrits exploitants et fermeture de la 2×2 voies.",
     tone: "text-amber-400",
   },
 ];
@@ -219,7 +219,7 @@ export default async function LevagePage() {
 
       <Panel
         title="Solution B : ne plus avoir à relever la travée"
-        subtitle="Le vrai blocage est la répétition : 7 à 12 jours par cycle, soit 140 à 240 jours de route fermée pour 20 cycles en dix ans (hypothèses de l'avis V5.1)."
+        subtitle="Le vrai blocage est la répétition : 7 à 12 jours par cycle, soit 140 à 240 jours cumulés d'opérations sur le corridor pour 20 cycles en dix ans (à décomposer en 3 durées distinctes — Avis V5.1 §6.1)."
       >
         <div className="grid gap-3 lg:grid-cols-3">
           {NO_REPEAT_OPTIONS.map((option) => (

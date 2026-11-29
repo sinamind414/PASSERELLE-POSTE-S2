@@ -23,6 +23,7 @@ export default function ReservesBoard({
   const [openCode, setOpenCode] = useState<string | null>(null);
   const [note, setNote] = useState("");
   const [author, setAuthor] = useState("Coordination Travaux RIZ");
+  const [adminToken, setAdminToken] = useState("");
   const [pending, setPending] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [flash, setFlash] = useState<string | null>(null);
@@ -35,9 +36,13 @@ export default function ReservesBoard({
     setError(null);
     setFlash(null);
     try {
+      const headers: Record<string, string> = { "Content-Type": "application/json" };
+      if (adminToken.trim().length > 0) {
+        headers["x-admin-token"] = adminToken.trim();
+      }
       const response = await fetch("/api/reserves", {
         method: "PATCH",
-        headers: { "Content-Type": "application/json" },
+        headers,
         body: JSON.stringify({ code, status, note, author }),
       });
       if (!response.ok) {
@@ -174,7 +179,7 @@ export default function ReservesBoard({
                         </p>
                       </div>
                     </div>
-                    <div className="grid gap-2 sm:grid-cols-2">
+                    <div className="grid gap-2 sm:grid-cols-3">
                       <label className="block">
                         <span className="mono text-[10px] uppercase tracking-widest text-slate-500">
                           Commentaire de suivi
@@ -195,6 +200,18 @@ export default function ReservesBoard({
                           value={author}
                           onChange={(event) => setAuthor(event.target.value)}
                           className="mt-1 w-full rounded border border-slate-700 bg-slate-900/80 px-2 py-1.5 text-xs text-slate-200 outline-none focus:border-amber-500/60"
+                        />
+                      </label>
+                      <label className="block">
+                        <span className="mono text-[10px] uppercase tracking-widest text-slate-500">
+                          Jeton d&apos;édition (prod)
+                        </span>
+                        <input
+                          type="password"
+                          value={adminToken}
+                          onChange={(event) => setAdminToken(event.target.value)}
+                          placeholder="Optionnel en dev"
+                          className="mt-1 w-full rounded border border-slate-700 bg-slate-900/80 px-2 py-1.5 text-xs text-slate-200 placeholder:text-slate-600 outline-none focus:border-amber-500/60"
                         />
                       </label>
                     </div>
@@ -225,7 +242,8 @@ export default function ReservesBoard({
 
       <Panel
         title="Journal des mises à jour"
-        tag="slate"
+        tag="AUDIT BDD"
+        tone="slate"
         subtitle="Traçabilité des changements de statut enregistrés en base PostgreSQL"
       >
         {events.length === 0 ? (

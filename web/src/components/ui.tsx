@@ -9,16 +9,20 @@ const TONES: Record<string, string> = {
   slate: "border-slate-600/50 bg-slate-700/20 text-slate-300",
 };
 
+export type PanelTone = keyof typeof TONES;
+
 export function Panel({
   title,
   subtitle,
   tag,
+  tone = "slate",
   children,
   className = "",
 }: {
   title?: string;
   subtitle?: string;
   tag?: string;
+  tone?: PanelTone | string;
   children: ReactNode;
   className?: string;
 }) {
@@ -41,7 +45,7 @@ export function Panel({
           {tag && (
             <span
               className={`mono rounded border px-2 py-0.5 text-[10px] uppercase tracking-widest ${
-                TONES[tag] ?? TONES.slate
+                TONES[tone] ?? TONES.slate
               }`}
             >
               {tag}
@@ -63,13 +67,14 @@ export function Kpi({
   label: string;
   value: string;
   hint?: string;
-  tone?: keyof typeof TONES | string;
+  tone?: PanelTone | string;
 }) {
   const toneText: Record<string, string> = {
     red: "text-red-400",
     amber: "text-amber-400",
     emerald: "text-emerald-400",
     sky: "text-sky-400",
+    violet: "text-violet-400",
     slate: "text-slate-100",
   };
   return (
@@ -91,7 +96,7 @@ const SUPPORT_STATUS: Record<string, { label: string; cls: string }> = {
     cls: "border-red-500/50 bg-red-500/15 text-red-300",
   },
   bloque: {
-    label: "BLOQUÉ 42\"",
+    label: "BLOQUÉ 42 pouces",
     cls: "border-red-500/40 bg-red-500/10 text-red-300",
   },
   "tres-contraint": {
@@ -125,13 +130,17 @@ export function SupportStatusPill({ status }: { status: string }) {
 const LEVELS: Record<string, string> = {
   critique: "border-red-500/50 bg-red-500/15 text-red-300",
   "g4 potentiel": "border-red-500/40 bg-red-500/10 text-red-300",
-  majeur: "border-amber-500/50 bg-amber-500/10 text-amber-300",
+  majeur: "border-amber-500/50 bg-amber-500/15 text-amber-300",
   modere: "border-sky-500/50 bg-sky-500/10 text-sky-300",
+  faible: "border-emerald-500/40 bg-emerald-500/10 text-emerald-300",
   "reserve doc.": "border-slate-600/60 bg-slate-700/25 text-slate-300",
 };
 
 export function LevelBadge({ level }: { level: string }) {
-  const key = level.toLowerCase();
+  const key = level
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase();
   const cls = LEVELS[key] ?? TONES.slate;
   return (
     <span
@@ -155,7 +164,7 @@ const NETWORK_COLORS: Record<string, string> = {
 export function NetworkBadge({ type }: { type: string }) {
   const cls = NETWORK_COLORS[type] ?? TONES.slate;
   const labels: Record<string, string> = {
-    hydrocarbures: "42\" Brut",
+    hydrocarbures: "42 pouces Brut",
     gaz: "Gaz RGG3",
     electrique: "HTA / BT",
     eau: "Eau",

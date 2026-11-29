@@ -27,12 +27,12 @@ export default function AnalysePage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Analyse critique — RIZ/DT/S2-2026-DEM-01"
+        eyebrow="Analyse critique — RIZ/DT/S2-2026-DEM-01-V2"
         title="La démonstration ABC : pourquoi la passerelle démontable aggrave le risque piéton"
         lead="Rapport démonstratif établi par le Coordonnateur Travaux (Département Travaux RIZ) le 27/11/2026 — document d'instruction : il démontre un fait de sécurité, il ne tranche rien. L'arbitrage appartient au Maître d'Ouvrage."
       />
 
-      <Panel title="La thèse, en une phrase" tag="red">
+      <Panel title="La thèse, en une phrase" tag="THÈSE HSE" tone="red">
         <p className="text-sm leading-relaxed text-slate-200">{ABC_THESIS}</p>
       </Panel>
 
@@ -62,7 +62,8 @@ export default function AnalysePage() {
 
       <Panel
         title="La démonstration"
-        tag="red"
+        tag="A + B + C"
+        tone="red"
         subtitle="Exposition du piéton sur les trois phases du cycle de vie de l'ouvrage"
       >
         <div className="space-y-3">
@@ -104,7 +105,8 @@ export default function AnalysePage() {
       <div className="grid gap-4 lg:grid-cols-2">
         <Panel
           title="Conclusion proposée de l'avis V5.1"
-          tag="red"
+          tag="AVIS DÉFAVORABLE"
+          tone="red"
           subtitle={FINAL_VERDICT.title}
         >
           <p className="text-[12px] leading-relaxed text-slate-200">
@@ -117,7 +119,8 @@ export default function AnalysePage() {
 
         <Panel
           title="Alerte HSE prioritaire — exposition du personnel piéton"
-          tag="amber"
+          tag="ALERTE V5.1"
+          tone="amber"
           subtitle="24 mois de chantier + cycles futurs de démontage"
         >
           <p className="text-[12px] leading-relaxed text-slate-200">
@@ -144,7 +147,8 @@ export default function AnalysePage() {
 
       <Panel
         title="Questions contractuelles à instruire (Contrats / Juridique)"
-        tag="amber"
+        tag="C-01 → C-04"
+        tone="amber"
         subtitle="Quatre questions qui conditionnent toute décision de reconception sur un marché EPC déjà signé"
       >
         <div className="grid gap-3 md:grid-cols-2">
@@ -168,9 +172,10 @@ export default function AnalysePage() {
       </Panel>
 
       <Panel
-        title="Décisions proposées au dossier d'arbitrage (25/11/2026)"
-        tag="emerald"
-        subtitle="Trois décisions tranchées pour le Maître d'Ouvrage"
+        title="Décisions opérationnelles proposées au Maître d'Ouvrage (Avis V5.1 / DEM-01-V2)"
+        tag="ARBITRAGE MOA"
+        tone="emerald"
+        subtitle="Quatre décisions immédiates alignées sur le référentiel unifié (Options 0 à 4)"
       >
         <div className="space-y-3">
           {ARBITRATION_DECISIONS.map((decision) => (

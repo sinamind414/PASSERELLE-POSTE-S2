@@ -19,7 +19,8 @@ export default async function ReservesPage() {
 
       <Panel
         title="Sauvegarde procédurale — pourquoi notifier sans attendre"
-        tag="amber"
+        tag="URGENT C-03"
+        tone="amber"
         subtitle="Question urgente C-03 & arbitrage §8"
       >
         <div className="grid gap-3 text-[12px] leading-relaxed text-slate-300 md:grid-cols-3">

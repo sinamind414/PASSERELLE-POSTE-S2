@@ -10,6 +10,7 @@ const PRIORITY_TONE: Record<string, string> = {
   Conditionnelle: "border-amber-500/50 bg-amber-500/15 text-amber-300",
   "À instruire": "border-violet-500/50 bg-violet-500/15 text-violet-300",
   Mémoire: "border-slate-600/60 bg-slate-700/25 text-slate-300",
+  Écartée: "border-red-500/50 bg-red-500/15 text-red-300",
 };
 
 export default async function ArbitragePage() {
@@ -21,7 +22,6 @@ export default async function ArbitragePage() {
 
   const costRows = costs.length > 0 ? costs : COSTS.map((c, i) => ({ ...c, id: i + 1, sortOrder: i }));
 
-  const total = costRows.find((row) => row.code === "TOTAL");
 
   return (
     <div className="space-y-6">
@@ -33,7 +33,8 @@ export default async function ArbitragePage() {
 
       <Panel
         title="Conditions suspensives S0 → S8"
-        tag="amber"
+        tag="S0 → S8"
+        tone="amber"
         subtitle="Séquencement itératif avec responsables, imputation contractuelle, échéances et portes d'arrêt chantier"
       >
         <div className="scroll-thin overflow-x-auto">
@@ -79,7 +80,8 @@ export default async function ArbitragePage() {
 
       <Panel
         title="Points d'arrêt opérationnels de chantier"
-        tag="red"
+        tag="PA-1 → PA-4"
+        tone="red"
         subtitle="Portes conditionnelles de contrôle — maintenues tant que les conditions correspondantes ne sont pas levées"
       >
         <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
@@ -150,7 +152,8 @@ export default async function ArbitragePage() {
         <Panel
           className="lg:col-span-3"
           title="Postes financiers (scénario indicatif à consolider par DQE)"
-          tag="amber"
+          tag="DQE REQUIS"
+          tone="amber"
         >
           <table className="w-full border-collapse text-left">
             <thead>
@@ -192,7 +195,8 @@ export default async function ArbitragePage() {
         <Panel
           className="lg:col-span-2"
           title="Contrôle géométrique de la Rampe en U (65,7 m)"
-          tag="red"
+          tag="RÉSERVE R-08"
+          tone="red"
           subtitle="Valeurs calculées en supposant les 65,7 m intégralement inclinés — les paliers réduisent encore le dénivelé franchissable"
         >
           <table className="w-full border-collapse text-left">
@@ -230,7 +234,8 @@ export default async function ArbitragePage() {
 
       <Panel
         title="Synthèse HSE — exposition du piéton sur les trois phases"
-        tag="red"
+        tag="C1 / C2 / C3"
+        tone="red"
         subtitle="C1 / C2 / C3 — le principe ALARP interdit de compenser un risque mortel aigu par une moyenne statistique"
       >
         <div className="grid gap-3 md:grid-cols-3">
