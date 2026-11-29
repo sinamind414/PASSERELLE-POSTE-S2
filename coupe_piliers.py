@@ -35,31 +35,29 @@ def mat(n, rgba, alpha=1.0):
 
 M_CUT = mat("Mat_Plan_Coupe", (0.10,0.35,0.75,1))
 
-# 2. Volume de découpe : retire tout ce qui est du côté caméra du plan
-bpy.ops.mesh.primitive_cube_add(size=1)
-cutter = bpy.context.object
-cutter.name = "VOLUME_COUPE"
-cutter.scale = (240.0, 240.0, 240.0)
-cutter.location = mid + perp * (-120.0)
-cutter.rotation_euler = (0, 0, math.radians(angle))
-for c in list(cutter.users_collection): c.objects.unlink(cutter)
-cut_col.objects.link(cutter)
+import bmesh
 
-# 3. Appliquer la découpe au terrain et aux chaussées (côté caméra supprimé)
+# 3. Suppression des faces côté caméra (remplace le booléen, bien plus rapide)
 targets = ["MNT_SONATRACH_RIZ_262pts", "Highway_2x2_SO", "Highway_2x2_NE"]
 n = 0
 for name in targets:
     ob = bpy.data.objects.get(name)
-    if not ob or ob.type != 'MESH': continue
-    mod = ob.modifiers.new(name="COUPE_P1_P6", type='BOOLEAN')
-    mod.operation = 'DIFFERENCE'
-    mod.object = cutter
-    try:
-        bpy.context.view_layer.objects.active = ob
-        bpy.ops.object.modifier_apply(modifier=mod.name)
-        n += 1
-    except Exception as e:
-        print("Boolean ignore sur", name, e)
+    if not ob or ob.type != 'MESH':
+        continue
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    a_del = []
+    for f in bm.faces:
+        c = ob.matrix_world @ f.calc_center_median()
+        if (c - mid).dot(perp) < 0.0:
+            a_del.append(f)
+    if a_del:
+        bmesh.ops.delete(bm, geom=a_del, context='FACES')
+    bm.normal_update()
+    bm.to_mesh(ob.data)
+    bm.free()
+    ob.data.update()
+    n += 1
 print("Maillages coupes:", n)
 
 # 4. Tracé du plan de coupe au sol (ligne bleue le long de l'axe)
@@ -75,11 +73,11 @@ ob.data.materials.append(M_CUT)
 cam_data = bpy.data.cameras.new("Cam_Coupe_P1_P6")
 cam = bpy.data.objects.new("Cam_Coupe_P1_P6", cam_data)
 scene.collection.objects.link(cam)
-cam.location = mid + perp * (-150.0) + Vector((0,0,6.0))
-target = mid + Vector((0,0,1.0))
+cam.location = mid + perp * (-150.0) + Vector((0,0,-1.0))
+target = mid + Vector((0,0,-3.0))
 cam.rotation_euler = (target - cam.location).to_track_quat('-Z','Y').to_euler()
 cam_data.type = 'ORTHO'
-cam_data.ortho_scale = 88.0
+cam_data.ortho_scale = 72.0
 scene.camera = cam
 
 # 6. Rendu
